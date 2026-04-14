@@ -51,13 +51,12 @@ class SMTPClient:
 
     def send_email(self, email: EmailToSend) -> None:
         email_mime = build_mime_multipart_email(email)
-        print('called build_mime_multipart_email')
 
         with self.connect_smtp() as smtp:
             try:
                 smtp.sendmail(
                     from_addr=email_mime["From"],
-                    to_addrs=email_mime["To"],
+                    to_addrs=email.email_header.recipient_email,
                     msg=email_mime.as_string(),
                 )
             except Exception as e:
