@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/.venv/lib/python3.11/site-packages/botasaurus/browser_decorator.py", line 199, in run_task
+    result = func(driver, data)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/src/automacao_certificados/selenium_automations/adapters/selenium/certidao_municipal_sao_paulo/pages/botsaurus.py", line 121, in run_task
+    page = ConsultaPageBotasaurus(driver=driver, image_processor=image_processor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/src/automacao_certificados/selenium_automations/adapters/selenium/certidao_municipal_sao_paulo/pages/botsaurus.py", line 45, in __init__
+    self._selenium = driver.driver
+                     ^^^^^^^^^^^^^
+AttributeError: 'Driver' object has no attribute 'driver'
