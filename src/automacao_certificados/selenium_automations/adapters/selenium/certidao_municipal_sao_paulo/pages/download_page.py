@@ -62,7 +62,12 @@ class DownloadPage:
         shadow_host = self.driver.wait_for_element(SHADOW_HOST_CSS, wait=Wait.LONG)
         shadow_root = shadow_host.get_shadow_root()
         accept_btn = shadow_root.select(ACCEPT_COOKIES_CSS, wait=Wait.SHORT)
-        accept_btn.click()
+
+        # in case the accept button is not found, the cookies are already accepted; t
+        # then do nothing
+        if accept_btn:
+            accept_btn.click()
+        
 
     def select_tipo_certidao(self) -> None:
         time.sleep(3)
@@ -197,8 +202,8 @@ class DownloadPage:
             return document_extracted, base64_pdf
         except Exception as e:
             raise DownloadPageException(
-                f"Error while solving downloading the PDF: {e}"
-                "The error is probably on solving the captcha."
+                f"Error while solving downloading the PDF: {e}."
+                " The error is probably on solving the captcha."
             )
 
 
