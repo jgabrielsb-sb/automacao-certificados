@@ -201,25 +201,6 @@ class DownloadPage:
                 "The error is probably on solving the captcha."
             )
 
-        
-    
-
-
-if __name__ == "__main__":
-    from groq import Groq
-    from automacao_certificados.config import settings
-    from automacao_certificados.selenium_automations.adapters.image_processor.groq_image_processor import GroqImageProcessor
-    image_processor = GroqImageProcessor(client=Groq(api_key=settings.groq_api_key))
-
-    @browser(headless=False)
-    def run_task(driver: Driver, data):
-        page = ConsultaPageBotasaurus(driver=driver, image_processor=image_processor)
-        pdf_b64 = page.run(cnpj=data["cnpj"])
-        with open("certidao.pdf", "wb") as f:
-            f.write(base64.b64decode(pdf_b64))
-        return pdf_b64
-        
-    print(run_task({"cnpj": "395.490.750/001-61"}))
 
         
 
