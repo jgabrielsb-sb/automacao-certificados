@@ -21,6 +21,7 @@ dependencies = [
    "playwright-stealth>=2.0.3",
    "pydantic-settings>=2.11.0",
    "pydantic[email]>=2.13.4",
+   "schedule>=1.2.2",
    "selenium-package>=0.0.1",
    "seleniumbase>=4.49.1",
 ]
