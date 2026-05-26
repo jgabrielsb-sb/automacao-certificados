@@ -5,3 +5,4 @@ from .certificado_alagoas_extractor import CertificadoAlagoasExtractor
 from .certificado_federal_extractor import CertificadoFederalExtractor
 from .certificado_delmiro_extractor import CertificadoDelmiroExtractor
 from .certificado_penedo_extractor import CertificadoPenedoExtractor
+from .certificado_sao_paulo_extractor import CertificadoSaoPauloExtractor
