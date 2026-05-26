@@ -66,6 +66,8 @@ class WorkflowSelector:
             return DelmiroWorkflowFactory().get_workflow()
         if municipio == "PENEDO":
             return PenedoWorkflowFactory().get_workflow()
+        if municipio == "SAO PAULO":
+            return SaoPauloWorkflowFactory().get_workflow()
         else:
             raise MunicipioNotSupportedException("there is no workflow to download the certificate for the given municipality: {}".format(municipio))
 
