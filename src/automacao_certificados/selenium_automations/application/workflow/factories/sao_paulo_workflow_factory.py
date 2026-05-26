@@ -28,7 +28,7 @@ class _SaoPauloWorkflowRunner:
         pap = self._ppe_api_persistance
         _result = [None]
 
-        @browser(headless=False)
+        @browser(headless=True)
         def _task(driver: Driver, data: str):
             document_downloader = DocumentSaoPauloDownloader(
                 download_page=DownloadPage(driver=driver, image_processor=ip)
