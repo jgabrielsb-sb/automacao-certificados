@@ -7,12 +7,18 @@ normally use Selenium's Select class, XPath finders, or screenshot_as_png
 is handled here through driver.run_js() instead.
 """
 
+import base64
+import tempfile
 import time
+from pathlib import Path
 
 from botasaurus.browser import browser, Driver, Wait
+from botasaurus_driver import cdp
 
 from automacao_certificados.selenium_automations.core.models.interfaces.dto_image_processor import ImageProcessorInput
 from automacao_certificados.selenium_automations.core.interfaces import ImageProcessorPort
+from automacao_certificados.selenium_automations.adapters.extractors import CertificadoSaoPauloExtractor
+from automacao_certificados.selenium_automations.core.models import dto_document
 
 URL = "https://duc.prefeitura.sp.gov.br/certidoes/forms_anonimo/frmConsultaEmissaoCertificado.aspx"
 
@@ -25,14 +31,24 @@ ACCEPT_COOKIES_CSS = (
     "> div:nth-child(2) > div > div > input:nth-of-type(1)"
 )
 
+EMITIR_BTN_CSS = "input[value*='Emitir']"
+
 # Captcha image can be reached with a CSS selector (aria-label attribute)
 CAPTCHA_IMG_CSS = "div[aria-label*='digo de imagem'] > div > img"
 
+class DownloadPageException(Exception):
+    pass
 
-class ConsultaPageBotasaurus:
-    def __init__(self, driver: Driver, image_processor: ImageProcessorPort):
+class DownloadPage:
+    def __init__(
+        self,
+        driver: Driver,
+        image_processor: ImageProcessorPort,
+    ):
+
         self.driver = driver
         self.image_processor = image_processor
+       
 
     def redirect_to_page(self) -> None:
         self.driver.get(URL)
@@ -92,8 +108,30 @@ class ConsultaPageBotasaurus:
             canvas.getContext('2d').drawImage(img, 0, 0);
             return canvas.toDataURL('image/png').split(',')[1];
         """)
+    
+    def _setup_download_dir(self) -> Path:
+        download_dir = Path(tempfile.mkdtemp(prefix="certidao_sp_"))
+        self.driver.run_cdp_command(
+            cdp.browser.set_download_behavior(
+                behavior="allow",
+                download_path=str(download_dir),
+                events_enabled=True,
+            )
+        )
+        self.download_dir = download_dir
+        return self.download_dir
 
-    def solve_captcha(self) -> None:
+    def _wait_for_pdf(self, download_dir: Path, timeout: int = 60) -> str:
+        deadline = time.time() + timeout
+        while time.time() < deadline:
+            time.sleep(1)
+            pdfs = list(download_dir.glob("*.pdf"))
+            in_progress = list(download_dir.glob("*.crdownload"))
+            if pdfs and not in_progress:
+                return base64.b64encode(pdfs[0].read_bytes()).decode()
+        raise TimeoutError(f"PDF not downloaded to {download_dir} within {timeout}s")
+
+    def solve_captcha(self) -> str:
         time.sleep(5)  # let the captcha image fully render its pixels
 
         captcha_b64 = self._get_captcha_b64()
@@ -103,44 +141,86 @@ class ConsultaPageBotasaurus:
         captcha_text = "".join(c for c in captcha_text if c.isalnum())[:5]
         print(f"Captcha solved: {captcha_text}")
 
-        # Navigate from the captcha image container to the nearby text input,
-        # avoiding XPath text-matching which breaks on accented characters.
-        self.driver.run_js("""
-            var img = document.querySelector("div[aria-label*='digo de imagem'] > div > img");
-            var container = img.closest("div[aria-label]");
-            var el = container.parentElement.querySelector("input[type='text'], input:not([type])");
-            el.value = args;
-            el.dispatchEvent(new Event('input', {bubbles: true}));
-            el.dispatchEvent(new Event('change', {bubbles: true}));
-        """, captcha_text)
+        captcha_input = self.driver.wait_for_element(
+            "div[aria-label*='digo de imagem'] > div > input",
+            wait=Wait.SHORT,
+        )
+        captcha_input.click()
+        captcha_input.type(captcha_text)
+
+        time.sleep(3)
 
         self.driver.run_js("""
-            var btn = document.evaluate(
-                "//input[contains(@value, 'Emitir')]", document, null,
-                XPathResult.FIRST_ORDERED_NODE_TYPE, null
+            var xpath = "//*[contains(text(), 'Informe o número do CNPJ')]/parent::div/child::input";
+            var cnpjEl = document.evaluate(
+                xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null
             ).singleNodeValue;
-            btn.click();
+            var panel = document.querySelector('[id*="pnlControle"]');
+            if (panel && cnpjEl) {
+                panel.setAttribute('ctrlID', '1103861');
+            }
         """)
 
-    def run(self, cnpj: str) -> None:
-        self.redirect_to_page()
-        self.accept_cookies()
-        self.select_tipo_certidao()
-        self.insert_cnpj(cnpj)
-        self.solve_captcha()
-        time.sleep(100)
+        self.driver.run_js("""
+            const btnEmitir = document.querySelector('[id*="btnEmitir"]');
+            btnEmitir.focus();
+            btnEmitir.dispatchEvent(new MouseEvent("mouseover", {
+                bubbles: true, cancelable: true, view: window
+            }));
+        """)
+
+        download_dir = self._setup_download_dir()
+
+        emitir_btn = self.driver.wait_for_element("[id*='btnEmitir']", wait=Wait.LONG)
+        emitir_btn.click()
+
+    def get_pdf_b64(self) -> str:
+        return self._wait_for_pdf(self.download_dir, timeout=30)
+
+    def run(self, cnpj: str) -> tuple[dto_document.DocumentExtracted, str]:
+        try:
+            self.redirect_to_page()
+            self.accept_cookies()
+            self.select_tipo_certidao()
+            self.insert_cnpj(cnpj)
+        except Exception as e:
+            raise DownloadPageException(
+                f"Error while downloading the PDF: {e}"
+                "The error is possibly on redirecting to the page,"
+                "accepting cookies, selecting the type of certificateor inserting the CNPJ"
+            )
+
+        try:
+            self.solve_captcha()
+            base64_pdf = self.get_pdf_b64()
+            document_extracted = CertificadoSaoPauloExtractor(base64_pdf=base64_pdf).run()
+            return document_extracted, base64_pdf
+        except Exception as e:
+            raise DownloadPageException(
+                f"Error while solving downloading the PDF: {e}"
+                "The error is probably on solving the captcha."
+            )
+
+        
+    
 
 
 if __name__ == "__main__":
     from groq import Groq
     from automacao_certificados.config import settings
     from automacao_certificados.selenium_automations.adapters.image_processor.groq_image_processor import GroqImageProcessor
-
     image_processor = GroqImageProcessor(client=Groq(api_key=settings.groq_api_key))
 
     @browser(headless=False)
     def run_task(driver: Driver, data):
         page = ConsultaPageBotasaurus(driver=driver, image_processor=image_processor)
-        page.run(cnpj=data["cnpj"])
+        pdf_b64 = page.run(cnpj=data["cnpj"])
+        with open("certidao.pdf", "wb") as f:
+            f.write(base64.b64decode(pdf_b64))
+        return pdf_b64
+        
+    print(run_task({"cnpj": "395.490.750/001-61"}))
 
-    run_task({"cnpj": "395.490.750/001-61"})
+        
+
+   

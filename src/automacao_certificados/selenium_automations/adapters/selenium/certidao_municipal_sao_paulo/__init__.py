@@ -1,3 +1,3 @@
-from .pages import ConsultaPage
+from .pages import DownloadPage
 
-__all__ = ['ConsultaPage']
+__all__ = ['DownloadPage']
