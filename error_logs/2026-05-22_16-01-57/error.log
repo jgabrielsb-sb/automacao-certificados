@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/.venv/lib/python3.11/site-packages/botasaurus/browser_decorator.py", line 199, in run_task
+    result = func(driver, data)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/src/automacao_certificados/selenium_automations/adapters/selenium/certidao_municipal_sao_paulo/pages/botsaurus.py", line 269, in run_task
+    page.run(cnpj=data["cnpj"])
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/src/automacao_certificados/selenium_automations/adapters/selenium/certidao_municipal_sao_paulo/pages/botsaurus.py", line 251, in run
+    return self.collect_certificate_response(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/src/automacao_certificados/selenium_automations/adapters/selenium/certidao_municipal_sao_paulo/pages/botsaurus.py", line 219, in collect_certificate_response
+    collected_response = self.driver.collect_response(request_id)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/.venv/lib/python3.11/site-packages/botasaurus_driver/driver.py", line 850, in collect_response
+    return response
+           ^^^^^^^^
+UnboundLocalError: cannot access local variable 'response' where it is not associated with a value

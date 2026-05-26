@@ -1,0 +1,619 @@
+<!DOCTYPE html><html class=" js flexbox canvas canvastext webgl no-touch geolocation postmessage no-websqldatabase indexeddb hashchange history draganddrop websockets rgba hsla multiplebgs backgroundsize borderimage borderradius boxshadow textshadow opacity cssanimations csscolumns cssgradients cssreflections csstransforms csstransforms3d csstransitions fontface generatedcontent video audio localstorage sessionstorage webworkers no-applicationcache svg inlinesvg smil svgclippaths" lang="pt-BR"><head><style>body {transition: opacity ease-in 0.2s; } 
+body[unresolved] {opacity: 0; display: block; overflow: hidden; position: relative; } 
+</style>
+<style type="text/css" id="notify-bootstrap">.notifyjs-bootstrap-base {
+	font-weight: bold;
+	padding: 8px 15px 8px 14px;
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+	background-color: #fcf8e3;
+	border: 1px solid #fbeed5;
+	-webkit-border-radius: 4px;
+	-moz-border-radius: 4px;
+	border-radius: 4px;
+	white-space: nowrap;
+	padding-left: 25px;
+	background-repeat: no-repeat;
+	background-position: 3px 7px;
+}
+.notifyjs-bootstrap-error {
+	color: #B94A48;
+	background-color: #F2DEDE;
+	border-color: #EED3D7;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAtRJREFUeNqkVc1u00AQHq+dOD+0poIQfkIjalW0SEGqRMuRnHos3DjwAH0ArlyQeANOOSMeAA5VjyBxKBQhgSpVUKKQNGloFdw4cWw2jtfMOna6JOUArDTazXi/b3dm55socPqQhFka++aHBsI8GsopRJERNFlY88FCEk9Yiwf8RhgRyaHFQpPHCDmZG5oX2ui2yilkcTT1AcDsbYC1NMAyOi7zTX2Agx7A9luAl88BauiiQ/cJaZQfIpAlngDcvZZMrl8vFPK5+XktrWlx3/ehZ5r9+t6e+WVnp1pxnNIjgBe4/6dAysQc8dsmHwPcW9C0h3fW1hans1ltwJhy0GxK7XZbUlMp5Ww2eyan6+ft/f2FAqXGK4CvQk5HueFz7D6GOZtIrK+srupdx1GRBBqNBtzc2AiMr7nPplRdKhb1q6q6zjFhrklEFOUutoQ50xcX86ZlqaZpQrfbBdu2R6/G19zX6XSgh6RX5ubyHCM8nqSID6ICrGiZjGYYxojEsiw4PDwMSL5VKsC8Yf4VRYFzMzMaxwjlJSlCyAQ9l0CW44PBADzXhe7xMdi9HtTrdYjFYkDQL0cn4Xdq2/EAE+InCnvADTf2eah4Sx9vExQjkqXT6aAERICMewd/UAp/IeYANM2joxt+q5VI+ieq2i0Wg3l6DNzHwTERPgo1ko7XBXj3vdlsT2F+UuhIhYkp7u7CarkcrFOCtR3H5JiwbAIeImjT/YQKKBtGjRFCU5IUgFRe7fF4cCNVIPMYo3VKqxwjyNAXNepuopyqnld602qVsfRpEkkz+GFL1wPj6ySXBpJtWVa5xlhpcyhBNwpZHmtX8AGgfIExo0ZpzkWVTBGiXCSEaHh62/PoR0p/vHaczxXGnj4bSo+G78lELU80h1uogBwWLf5YlsPmgDEd4M236xjm+8nm4IuE/9u+/PH2JXZfbwz4zw1WbO+SQPpXfwG/BBgAhCNZiSb/pOQAAAAASUVORK5CYII=);
+}
+.notifyjs-bootstrap-success {
+	color: #468847;
+	background-color: #DFF0D8;
+	border-color: #D6E9C6;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAutJREFUeNq0lctPE0Ecx38zu/RFS1EryqtgJFA08YCiMZIAQQ4eRG8eDGdPJiYeTIwHTfwPiAcvXIwXLwoXPaDxkWgQ6islKlJLSQWLUraPLTv7Gme32zoF9KSTfLO7v53vZ3d/M7/fIth+IO6INt2jjoA7bjHCJoAlzCRw59YwHYjBnfMPqAKWQYKjGkfCJqAF0xwZjipQtA3MxeSG87VhOOYegVrUCy7UZM9S6TLIdAamySTclZdYhFhRHloGYg7mgZv1Zzztvgud7V1tbQ2twYA34LJmF4p5dXF1KTufnE+SxeJtuCZNsLDCQU0+RyKTF27Unw101l8e6hns3u0PBalORVVVkcaEKBJDgV3+cGM4tKKmI+ohlIGnygKX00rSBfszz/n2uXv81wd6+rt1orsZCHRdr1Imk2F2Kob3hutSxW8thsd8AXNaln9D7CTfA6O+0UgkMuwVvEFFUbbAcrkcTA8+AtOk8E6KiQiDmMFSDqZItAzEVQviRkdDdaFgPp8HSZKAEAL5Qh7Sq2lIJBJwv2scUqkUnKoZgNhcDKhKg5aH+1IkcouCAdFGAQsuWZYhOjwFHQ96oagWgRoUov1T9kRBEODAwxM2QtEUl+Wp+Ln9VRo6BcMw4ErHRYjH4/B26AlQoQQTRdHWwcd9AH57+UAXddvDD37DmrBBV34WfqiXPl61g+vr6xA9zsGeM9gOdsNXkgpEtTwVvwOklXLKm6+/p5ezwk4B+j6droBs2CsGa/gNs6RIxazl4Tc25mpTgw/apPR1LYlNRFAzgsOxkyXYLIM1V8NMwyAkJSctD1eGVKiq5wWjSPdjmeTkiKvVW4f2YPHWl3GAVq6ymcyCTgovM3FzyRiDe2TaKcEKsLpJvNHjZgPNqEtyi6mZIm4SRFyLMUsONSSdkPeFtY1n0mczoY3BHTLhwPRy9/lzcziCw9ACI+yql0VLzcGAZbYSM5CCSZg1/9oc/nn7+i8N9p/8An4JMADxhH+xHfuiKwAAAABJRU5ErkJggg==);
+}
+.notifyjs-bootstrap-info {
+	color: #3A87AD;
+	background-color: #D9EDF7;
+	border-color: #BCE8F1;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAAsTAAALEwEAmpwYAAAAB3RJTUUH3QYFAhkSsdes/QAAA8dJREFUOMvVlGtMW2UYx//POaWHXg6lLaW0ypAtw1UCgbniNOLcVOLmAjHZolOYlxmTGXVZdAnRfXQm+7SoU4mXaOaiZsEpC9FkiQs6Z6bdCnNYruM6KNBw6YWewzl9z+sHImEWv+vz7XmT95f/+3/+7wP814v+efDOV3/SoX3lHAA+6ODeUFfMfjOWMADgdk+eEKz0pF7aQdMAcOKLLjrcVMVX3xdWN29/GhYP7SvnP0cWfS8caSkfHZsPE9Fgnt02JNutQ0QYHB2dDz9/pKX8QjjuO9xUxd/66HdxTeCHZ3rojQObGQBcuNjfplkD3b19Y/6MrimSaKgSMmpGU5WevmE/swa6Oy73tQHA0Rdr2Mmv/6A1n9w9suQ7097Z9lM4FlTgTDrzZTu4StXVfpiI48rVcUDM5cmEksrFnHxfpTtU/3BFQzCQF/2bYVoNbH7zmItbSoMj40JSzmMyX5qDvriA7QdrIIpA+3cdsMpu0nXI8cV0MtKXCPZev+gCEM1S2NHPvWfP/hL+7FSr3+0p5RBEyhEN5JCKYr8XnASMT0xBNyzQGQeI8fjsGD39RMPk7se2bd5ZtTyoFYXftF6y37gx7NeUtJJOTFlAHDZLDuILU3j3+H5oOrD3yWbIztugaAzgnBKJuBLpGfQrS8wO4FZgV+c1IxaLgWVU0tMLEETCos4xMzEIv9cJXQcyagIwigDGwJgOAtHAwAhisQUjy0ORGERiELgG4iakkzo4MYAxcM5hAMi1WWG1yYCJIcMUaBkVRLdGeSU2995TLWzcUAzONJ7J6FBVBYIggMzmFbvdBV44Corg8vjhzC+EJEl8U1kJtgYrhCzgc/vvTwXKSib1paRFVRVORDAJAsw5FuTaJEhWM2SHB3mOAlhkNxwuLzeJsGwqWzf5TFNdKgtY5qHp6ZFf67Y/sAVadCaVY5YACDDb3Oi4NIjLnWMw2QthCBIsVhsUTU9tvXsjeq9+X1d75/KEs4LNOfcdf/+HthMnvwxOD0wmHaXr7ZItn2wuH2SnBzbZAbPJwpPx+VQuzcm7dgRCB57a1uBzUDRL4bfnI0RE0eaXd9W89mpjqHZnUI5Hh2l2dkZZUhOqpi2qSmpOmZ64Tuu9qlz/SEXo6MEHa3wOip46F1n7633eekV8ds8Wxjn37Wl63VVa+ej5oeEZ/82ZBETJjpJ1Rbij2D3Z/1trXUvLsblCK0XfOx0SX2kMsn9dX+d+7Kf6h8o4AIykuffjT8L20LU+w4AZd5VvEPY+XpWqLV327HR7DzXuDnD8r+ovkBehJ8i+y8YAAAAASUVORK5CYII=);
+}
+.notifyjs-bootstrap-warn {
+	color: #C09853;
+	background-color: #FCF8E3;
+	border-color: #FBEED5;
+	background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAMAAAC6V+0/AAABJlBMVEXr6eb/2oD/wi7/xjr/0mP/ykf/tQD/vBj/3o7/uQ//vyL/twebhgD/4pzX1K3z8e349vK6tHCilCWbiQymn0jGworr6dXQza3HxcKkn1vWvV/5uRfk4dXZ1bD18+/52YebiAmyr5S9mhCzrWq5t6ufjRH54aLs0oS+qD751XqPhAybhwXsujG3sm+Zk0PTwG6Shg+PhhObhwOPgQL4zV2nlyrf27uLfgCPhRHu7OmLgAafkyiWkD3l49ibiAfTs0C+lgCniwD4sgDJxqOilzDWowWFfAH08uebig6qpFHBvH/aw26FfQTQzsvy8OyEfz20r3jAvaKbhgG9q0nc2LbZxXanoUu/u5WSggCtp1anpJKdmFz/zlX/1nGJiYmuq5Dx7+sAAADoPUZSAAAAAXRSTlMAQObYZgAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQfdBgUBGhh4aah5AAAAlklEQVQY02NgoBIIE8EUcwn1FkIXM1Tj5dDUQhPU502Mi7XXQxGz5uVIjGOJUUUW81HnYEyMi2HVcUOICQZzMMYmxrEyMylJwgUt5BljWRLjmJm4pI1hYp5SQLGYxDgmLnZOVxuooClIDKgXKMbN5ggV1ACLJcaBxNgcoiGCBiZwdWxOETBDrTyEFey0jYJ4eHjMGWgEAIpRFRCUt08qAAAAAElFTkSuQmCC);
+}
+</style><style type="text/css" id="core-notify">.notifyjs-corner {
+	position: fixed;
+	margin: 5px;
+	z-index: 1050;
+}
+
+.notifyjs-corner .notifyjs-wrapper,
+.notifyjs-corner .notifyjs-container {
+	position: relative;
+	display: block;
+	height: inherit;
+	width: inherit;
+	margin: 3px;
+}
+
+.notifyjs-wrapper {
+	z-index: 1;
+	position: absolute;
+	display: inline-block;
+	height: 0;
+	width: 0;
+}
+
+.notifyjs-container {
+	display: none;
+	z-index: 1;
+	position: absolute;
+}
+
+.notifyjs-hidable {
+	cursor: pointer;
+}
+
+[data-notify-text],[data-notify-html] {
+	position: relative;
+}
+
+.notifyjs-arrow {
+	position: absolute;
+	z-index: 2;
+	width: 0;
+	height: 0;
+}</style></head><body><apm_do_not_touch>
+
+<script type="text/javascript">
+(function(){
+window.tgWq=!!window.tgWq;try{(function(){(function(){var s=-1,s={jj:++s,s_:"false"[s],J:++s,Io:"false"[s],_j:++s,Ooj:"[object Object]"[s],Zz:(s[s]+"")[s],jO:++s,zz:"true"[s],oj:++s,jJ:++s,S_:"[object Object]"[s],_:++s,sJ:++s,sLJ:++s,ZLJ:++s};try{s.io=(s.io=s+"")[s.jJ]+(s.iL=s.io[s.J])+(s.Z_=(s._L+"")[s.J])+(!s+"")[s.jO]+(s.IL=s.io[s._])+(s._L="true"[s.J])+(s.Sz="true"[s._j])+s.io[s.jJ]+s.IL+s.iL+s._L,s.Z_=s._L+"true"[s.jO]+s.IL+s.Sz+s._L+s.Z_,s._L=s.jj[s.io][s.io],s._L(s._L(s.Z_+'"\\'+s.J+s.jJ+s.J+s.s_+"\\"+s.oj+s.jj+"("+s.IL+"\\"+s.J+s.sJ+
+s.J+"\\"+s.J+s._+s.jj+s.zz+s.iL+s.s_+"\\"+s.oj+s.jj+"\\"+s.J+s._+s.sJ+"\\"+s.J+s.jJ+s.J+"\\"+s.J+s.jJ+s._+s.Zz+s.iL+"\\"+s.J+s._+s.sJ+"['\\"+s.J+s._+s.jj+s.Io+"\\"+s.J+s.sJ+s.J+"false"[s._j]+s.iL+s.Io+s.Zz+"']\\"+s.oj+s.jj+"===\\"+s.oj+s.jj+"'\\"+s.J+s._+s.jO+s.IL+"\\"+s.J+s._+s._j+"\\"+s.J+s.jJ+s.J+"\\"+s.J+s.jJ+s._+"\\"+s.J+s.oj+s.sJ+"')\\"+s.oj+s.jj+"{\\"+s.J+s._j+"\\"+s.J+s.J+"\\"+s.J+s._+s._+s.Io+"\\"+s.J+s._+s._j+"\\"+s.oj+s.jj+s.zz+s.Zz+"\\"+s.J+s._+s._+s.S_+"\\"+s.J+s.sJ+s.J+s.Sz+"\\"+s.J+
+s.jJ+s._j+"\\"+s.J+s.jJ+s.jO+"\\"+s.J+s._+s.jj+"\\"+s.oj+s.jj+"=\\"+s.oj+s.jj+"\\"+s.J+s._+s.sJ+"\\"+s.J+s.jJ+s.J+"\\"+s.J+s.jJ+s._+s.Zz+s.iL+"\\"+s.J+s._+s.sJ+"['\\"+s.J+s._+s.jj+s.Io+"\\"+s.J+s.sJ+s.J+"false"[s._j]+s.iL+s.Io+s.Zz+"'].\\"+s.J+s._+s._j+s.zz+"\\"+s.J+s._+s.jj+"false"[s._j]+s.Io+s.S_+s.zz+"(/.{"+s.J+","+s.oj+"}/\\"+s.J+s.oj+s.sJ+",\\"+s.oj+s.jj+s.s_+s.Sz+"\\"+s.J+s.jJ+s._+s.S_+s.IL+"\\"+s.J+s.jJ+s.J+s.iL+"\\"+s.J+s.jJ+s._+"\\"+s.oj+s.jj+"(\\"+s.J+s.sJ+s.jj+")\\"+s.oj+s.jj+"{\\"+s.J+
+s._j+"\\"+s.J+s.J+"\\"+s.J+s.J+"\\"+s.J+s.J+"\\"+s.J+s._+s._j+s.zz+s.IL+s.Sz+"\\"+s.J+s._+s._j+"\\"+s.J+s.jJ+s._+"\\"+s.oj+s.jj+"(\\"+s.J+s.sJ+s.jj+"\\"+s.oj+s.jj+"+\\"+s.oj+s.jj+"\\"+s.J+s.sJ+s.jj+").\\"+s.J+s._+s.jO+s.Sz+s.Ooj+"\\"+s.J+s._+s.jO+s.IL+"\\"+s.J+s._+s._j+"("+s._j+",\\"+s.oj+s.jj+s.oj+")\\"+s.J+s._j+"\\"+s.J+s.J+"\\"+s.J+s.J+"});\\"+s.J+s._j+"}\\"+s.J+s._j+'"')())()}catch(_){s%=5}})();var _s=76;
+try{var is,Js,Ls=S(268)?1:0,Os=S(83)?1:0,sS=S(666)?0:1,iS=S(120)?1:0,IS=S(682)?0:1,Li=S(133)?1:0,oi=S(631)?0:1;for(var LS=(S(397),0);LS<Js;++LS)Ls+=S(338)?2:1,Os+=S(187)?2:1,sS+=S(217)?2:1,iS+=S(880)?1:2,IS+=S(323)?2:1,Li+=(S(430),2),oi+=S(747)?2:3;is=Ls+Os+sS+iS+IS+Li+oi;window.sz===is&&(window.sz=++is)}catch(OS){window.sz=is}var zS=!0;function L(s){var _=arguments.length,J=[];for(var O=1;O<_;++O)J.push(arguments[O]-s);return String.fromCharCode.apply(String,J)}
+function s_(s){var _=17;!s||document[l(_,135,122,132,122,115,122,125,122,133,138,100,133,114,133,118)]&&document[L(_,135,122,132,122,115,122,125,122,133,138,100,133,114,133,118)]!==I(68616527649,_)||(zS=!1);return zS}function l(s){var _=arguments.length,J=[],O=1;while(O<_)J[O-1]=arguments[O++]-s;return String.fromCharCode.apply(String,J)}function S_(){}s_(window[S_[l(_s,186,173,185,177)]]===S_);s_(typeof ie9rgb4!==I(1242178186123,_s));
+s_(RegExp("\x3c")[I(1372129,_s)](function(){return"\x3c"})&!RegExp(I(42813,_s))[l(_s,192,177,191,192)](function(){return"'x3'+'d';"}));
+var I_=window[L(_s,173,192,192,173,175,180,145,194,177,186,192)]||RegExp(l(_s,185,187,174,181,200,173,186,176,190,187,181,176),I(-58,_s))[I(1372129,_s)](window["\x6e\x61vi\x67a\x74\x6f\x72"]["\x75\x73e\x72A\x67\x65\x6et"]),j_=+new Date+(S(147)?6E5:604680),J_,L_,o_,Z_=window[L(_s,191,177,192,160,181,185,177,187,193,192)],si=I_?S(69)?3E4:18272:S(650)?4657:6E3;
+document[l(_s,173,176,176,145,194,177,186,192,152,181,191,192,177,186,177,190)]&&document[L(_s,173,176,176,145,194,177,186,192,152,181,191,192,177,186,177,190)](l(_s,194,181,191,181,174,181,184,181,192,197,175,180,173,186,179,177),function(s){var _=45;document[l(_,163,150,160,150,143,150,153,150,161,166,128,161,142,161,146)]&&(document[L(_,163,150,160,150,143,150,153,150,161,166,128,161,142,161,146)]===I(1058781938,_)&&s[L(_,150,160,129,159,162,160,161,146,145)]?o_=!0:document[l(_,163,150,160,150,
+143,150,153,150,161,166,128,161,142,161,146)]===l(_,163,150,160,150,143,153,146)&&(J_=+new Date,o_=!1,_i()))});function I(s,_){s+=_;return s.toString(36)}function _i(){if(!document[l(5,118,122,106,119,126,88,106,113,106,104,121,116,119)])return!0;var s=+new Date;if(s>j_&&(S(725)?879834:6E5)>s-J_)return s_(!1);var _=s_(L_&&!o_&&J_+si<s);J_=s;L_||(L_=!0,Z_(function(){L_=!1},S(651)?0:1));return _}_i();var Ii=[S(422)?17795081:16725575,S(441)?27611931586:2147483647,S(46)?1558153217:926486440];
+function ji(s){var _=11;s=typeof s===I(1743045665,_)?s:s[L(_,127,122,94,127,125,116,121,114)](S(271)?36:45);var J=window[s];if(!J||!J[L(_,127,122,94,127,125,116,121,114)])return;var O=""+J;window[s]=function(s,_){L_=!1;return J(s,_)};window[s][l(_,127,122,94,127,125,116,121,114)]=function(){return O}}for(var Ji=(S(803),0);Ji<Ii[l(_s,184,177,186,179,192,180)];++Ji)ji(Ii[Ji]);s_(!1!==window[l(_s,192,179,163,189)]);window.SO=window.SO||{};window.SO._LJ="083b2ad7a216e800e736e468f44136c98bc7c4a73dfd96f22f33b14005a621af4279a1b24ba4849f4e5cc05d6724dd62784606546afd51397e365215bcd6521097ecb3a4484d3ea1d3a217cc70475cef69d6552741560520b4d41641322848d3c093ee9d25673b25560895b833e5b87bd0ec225a776dd67e8e489df0e3a599458be9db05db6f855baa5efb63c9bdb397d4b512d54fc7c75b35cada2ca15855a29a0359a6ffafd3c5cb5a070c8cfae5a4ebad7064a173239997b980726e0aa053a4af3c27291ed4b3dfd982257ac7b8a9447d7a3ec28bf2e75a6a42b6b459240437ca736bfb89723b8e5a8f089e255b27";
+function li(s){var _=+new Date,J;!document[L(92,205,209,193,206,213,175,193,200,193,191,208,203,206,157,200,200)]||_>j_&&(S(380)?6E5:628502)>_-J_?J=s_(!1):(J=s_(L_&&!o_&&J_+si<_),J_=_,L_||(L_=!0,Z_(function(){L_=!1},S(807)?0:1)));return!(arguments[s]^J)}function S(s){return 564>s}(function(s){s||setTimeout(function(){var s=setTimeout(function(){},250);for(var J=0;J<=s;++J)clearTimeout(J)},500)})(!0);})();}catch(x){}finally{ie9rgb4=void(0);};function ie9rgb4(a,b){return a>>b>>0};
+
+})();
+
+</script>
+</apm_do_not_touch>
+
+<script type="text/javascript" src="/TSPD/083a958c66ab20006fb9f60f118ff279efe92833a61306baf082db72cc0b17138543b7e91376e118?type=17"></script>
+
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Prefeitura da Cidade de São Paulo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <noscript>
+        <link href="../css/noscript.css" rel="stylesheet" type="text/css" />
+    </noscript>
+
+    <!-- estilos personalizados entram aqui -->
+    <link href="../css/modal.css" rel="stylesheet" type="text/css">
+    <link href="../css/jquery-ui-1.12.1.css" rel="stylesheet" type="text/css">
+    <link href="../css/normalize.min.css" rel="stylesheet" type="text/css">
+    <link href="../css/bootstrap.min.css" rel="stylesheet" type="text/css">
+
+    <!--Javascripts personalizados -->
+    <script type="text/javascript" src="../js/jquery-1.12.4.min.js"></script>
+    <script type="text/javascript" src="../js/jquery-ui-1.14.1.min.js"></script>
+    <script type="text/javascript" src="../js/modernizr-2.8.3.min.js"></script>
+    <script type="text/javascript" src="../js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="../js/bootstrap-select.js"></script>
+    <script type="text/javascript" src="../js/jquery.mask.min.js"></script>
+    <script type="text/javascript" src="../js/notify.min.js"></script>
+    <script type="text/javascript" src="../js/load.js"></script>
+    <script type="text/javascript" src="../js/main.js?20250414095717"></script>
+    <script type="text/javascript" src="../js/fixGrid.js"></script>
+    
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            $('[id*="btnEmitir"]').bind('focus mouseover', function () {
+                $('[id*="pnlControle"]').attr('ctrlID', '404489');
+            });
+
+            $('[id*="btnEmitir"]').click(function () {
+                if ($('[id*="pnlControle"]').attr('ctrlID') == "") {
+                    alert("Acione o botão 'Emitir' para fazer a emissão da certidão");
+                    $('[id*="pnlControle"]').attr('ctrlID', "");
+                    return false;
+                }
+                else {
+                    $('[id*="pnlControle"]').find('input').val($('[id*="pnlControle"]').attr('ctrlID'));
+                    return true;
+                }
+            });
+
+            $('input').keypress(function (e) {
+                var code = null;
+                code = (e.keyCode ? e.keyCode : e.which);
+                return (code == 13) ? false : true;
+            });
+
+            $('[id*="ddlTipoDocumento"]').change(function () {
+                if ($('[id*="ddlTipoDocumento"]').val() == 'CPF') {
+                    $('[id*="DivCPF"]').show();
+                    $('[id*="DivCNPJ"]').hide();
+                    //   $('[id*="lblTipoDocumento"]').text('Informe o número do CPF');
+                    $('[id*="txtCNPJ"]').val('');
+                    $('[id*="txtCPF"]').val('');
+                    $('[id*="ctl00_ContentPlaceHolder1_txtValorCaptcha"]').val('');
+                }
+                else {
+                    $('[id*="DivCNPJ"]').show();
+                    $('[id*="DivCPF"]').hide();
+                    // $('[id*="lblTipoDocumento"]').text('Informe o número do CNPJ');
+                    $('[id*="txtCNPJ"]').val('');
+                    $('[id*="txtCPF"]').val('');
+                }
+            });
+
+            if ($('[id*="ddlTipoDocumento"]').val() == "CNPJ") {
+                $('#DivCPF').hide();
+                $('#DivCNPJ').show();
+            }
+            else {
+                $('#DivCPF').show();
+                $('#DivCNPJ').hide();
+            }
+
+            if ($('[id*="hdnParmCertidao"]').val() != "") {
+                popCertidao($('[id*="hdnParmCertidao"]').val());
+                $('[id*="hdnParmCertidao"]').val('');
+            }
+
+        });
+    </script>
+    <style media="screen" type="text/css">
+        #divSom
+        {
+            /*visibility:hidden;*/
+        }
+    </style>
+    <script language="javascript" type="text/javascript">
+        function TocarAudio() {
+            //Verifica se o navegador dá suporte a HTML5
+            var suportaHTML5 = document.createElement('audio').canPlayType;
+            //Obtendo o tipo de som gerado
+            //var tipoSom = document.getElementById("ctl00_ContentPlaceHolder1_sw1___tpAudio").value;
+            var tipoSom = document.getElementById("ctl00_ConteudoPrincipal___tpAudio").value;
+            var strAudio = new String();
+            var randomnumber = Math.floor(Math.random() * 1111)
+            strAudio = "";
+            if (suportaHTML5) {
+                strAudio += '<audio controls="controls" autoPlay="autoPlay" style="display:none">';
+                strAudio += '<source src="../pgAudio.ashx?' + randomnumber + '" type="audio/' + tipoSom + '"> />';
+                strAudio += '</audio>';
+            } else {
+                strAudio += "<object classid='clsid:D27CDB6E-AE6D-11cf-96B8-444553540000' width='0' height='0' ";
+                strAudio += "codebase='http://download.macromedia.com/pub/shockwave/cabs/flash/swflash.cab'>";
+                strAudio += "<param name='movie' value='singlemp3player.swf?showDownload=false&file=pgAudio.ashx?" + randomnumber + "&autoStart=true&backColor=000000&frontColor=00ff00&repeatPlay=no&songVolume=50'>";
+                strAudio += "<param name='wmode' value='transparent'>";
+                strAudio += "<embed wmode='transparent' width='25' height='20' src='singlemp3player.swf?showDownload=false&file=pgAudio.ashx?" + randomnumber + "&autoStart=true&backColor=000000&frontColor=00ff00&repeatPlay=no&songVolume=50' ";
+                strAudio += "type='application/x-shockwave-flash' pluginspage='http://www.macromedia.com/go/getflashplayer'>";
+                strAudio += "</object>"
+            }
+            var objDivP = document.getElementById('divSom');
+            objDivP.innerHTML = strAudio;
+            //Coloco o foco no campo de texto para que o usuário possa ir digitando o texto conforme ouve o conteúdo da imagem
+            document.getElementById("ctl00_ConteudoPrincipal_txtValorCaptcha").focus();
+        }
+
+        function ReloadPage() {
+            window.location.href = window.location.href.split("#")[0];
+        }
+
+    </script>
+
+    <link href="../css/main.css" type="text/css" rel="stylesheet">
+    <link href="../css/portalGestor.css" type="text/css" rel="stylesheet">
+    <link href="../css/extratoInteligente.css" type="text/css" rel="stylesheet">
+
+
+    <form name="aspnetForm" method="post" action="./frmConsultaEmissaoCertificado.aspx" onsubmit="javascript:return WebForm_OnSubmit();" id="aspnetForm" class="form-vertical">
+<div>
+<input type="hidden" name="PageProdamSPOnChange" id="PageProdamSPOnChange" value="">
+<input type="hidden" name="PageProdamSPPosicao" id="PageProdamSPPosicao" value="Form=0;0/">
+<input type="hidden" name="PageProdamSPFocado" id="PageProdamSPFocado" value="lblTituloModalCertidao">
+<input type="hidden" name="__VIEWSTATEFIELDCOUNT" id="__VIEWSTATEFIELDCOUNT" value="2">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="1WhO19zc2bDoOfBltssrvWy9pLE8cMBANP37dkWYZboZwtUqyVpTOAgE3nn/mSLs2IFhEkcSdoOA6WNoABhjjdg+jSI0hoHY0PgXoIZizY8gKDZCHHg+fmfRXL/wxBHPsxKCa7VnEzbzl29Php9Sf6tgfzwMuiIYViKznOasBRg886e4HVsbxiTzKIShOFZnt5nBK+2ox34onLqllPVP+TentdQvKGPN/ns5r/hoc8CwAOZ0cctLuGs9NWku+Akak/lxeYiGXCY74TTbosESikTK7SWRWYXH7T/2u7F7+3it0eUoMNZh7TxrFiUuzeondpiD0tqyyV+BKD0UhBQRJw47/wzn2KmzeA37geMmDS1HpSbWvOMly9DPUWIBjKj3MfBMZENI9AExB28Ae1RTcDjiSyysQEg492PAUNPE883TUF41GMsqR0Ml+HmLQrG+sjHPDxfjFwmIujQBq057IwwPuYYhs4/SALm+G7xVV+pvyV+eP20zM0BKhgPUxS5B5ZRMJrXYDO3KVv8ddW+2ctWDaSN3KCP4s/uyL+WTGy+uxkTWqICHH/z0xt0K8mXikN5VNVqp39PDuh33OoUfKEL7jFACFjC4nh2XGlsz3I544Za0wfZiZFQgQubCF+tSHXHd6rEad0vt4BfoR9tqPItgChdY5pIGi9pcqEQqTPVgVg477VpgZuRR/sEkaHJ7QqcMUzeML2Hnf4i7AeCXp0n/Px9D3ST5SXJHNaebVPWXAk2U8OOE4R79gfYzanNvUiHi51RsuotWw0AieBkeqFq7U+2Uy/wiSuYp2+vv7Ks0iy89qMifTDoMMqbTFHjzqzdcF9G+lzKtNT03TTOrD3WOtvl77+/Fsj10oHg1haOd+bA5ZRxzv/r1Mjm2JKP/sgSQykb+Tqu/qvKC/5v5x+GkxOhmxxlAPU2o/UxhZdGYqDuhJNMLde5sl8SH/X/5QgBZor7YAi59uWbUd6JckkIGRpFbY6TdHomWVxBhHluUMBanNLsWs5FoY402y31a">
+<input type="hidden" name="__VIEWSTATE1" id="__VIEWSTATE1" value="XOMuHVvzhh4WDAVTCoMqyZJIwH5ammZ5mxz+SF+//xpuNoZYPggdsUMAFdOw7xWMAoWOC6twVKjVfFyirnpL+Z5sW0rkNIsudq5BRa18JYNEqAPFPq1AZxUm8xbeZ63TEk15+EnmgYpu/51N/aMHVRG/tgO0TDgsxIPaXn9aigy2wmU8">
+</div>
+
+<script type="text/javascript">function ValidaaspnetForm(SairFoco) {
+  MsgErroTela = '';
+  CtrlProblema = '';
+ try {if (!ValidaCGC(GetCtrl('ctl00_ConteudoPrincipal_txtCNPJ'),SairFoco,GetProp('ctl00_ConteudoPrincipal_txtCNPJ','Obrigatorio'),GetProp('ctl00_ConteudoPrincipal_txtCNPJ','EfetuaValidacao')) && CtrlProblema == '') CtrlProblema = 'ctl00_ConteudoPrincipal_txtCNPJ'} catch (e){};
+ try {if (!ValidaCPF(GetCtrl('ctl00_ConteudoPrincipal_txtCPF'),SairFoco,GetProp('ctl00_ConteudoPrincipal_txtCPF','Obrigatorio'),GetProp('ctl00_ConteudoPrincipal_txtCPF','EfetuaValidacao')) && CtrlProblema == '') CtrlProblema = 'ctl00_ConteudoPrincipal_txtCPF'} catch (e){};
+ try {if (!ValidaSQL(GetCtrl('ctl00_ConteudoPrincipal_txtSQL'),SairFoco,GetProp('ctl00_ConteudoPrincipal_txtSQL','Obrigatorio'),GetProp('ctl00_ConteudoPrincipal_txtSQL','EfetuaValidacao')) && CtrlProblema == '') CtrlProblema = 'ctl00_ConteudoPrincipal_txtSQL'} catch (e){};
+ try {if (CtrlProblema != '') GetCtrl(CtrlProblema).focus()} catch (e){};
+  
+  // Verificações extras
+  if ((MsgErroTela == '') && !(FlagPrimeiraVez)) {
+    try { FlagaspnetFormValidoComplem = ValidaaspnetFormComplem(SairFoco); } catch (e){};
+  } else {
+    if (FlagPrimeiraVez == true) {MsgErroTela = ''};
+    FlagPrimeiraVez = false; 
+  } 
+} 
+</script> 
+<script type="text/javascript">
+  var MsgErroTela = '';
+  var FlagaspnetFormValidoComplem = true;
+  var FlagPrimeiraVez = false;
+</script> 
+<script type="text/javascript">
+function OnChangeAtribuiBKP(Controle) {
+  try { document.getElementById('PageProdamSPOnChange').value = Controle.value; } catch(e) {};
+}
+</script>
+<script type="text/javascript">
+function OnChangeVerifica(Controle) {
+  try {
+    if (document.getElementById('PageProdamSPOnChange').value != Controle.value) {
+       if (isMSIExplorer()) 
+          Controle.fireEvent('onchange')
+       else 
+          eval(Controle.getAttribute('onchange'));
+    }
+  } catch(e) {};
+}
+</script>
+
+<script type="text/javascript">
+//<![CDATA[
+function WebForm_OnSubmit() {
+if (typeof(ValidatorOnSubmit) == 'function' && ValidatorOnSubmit() == false) 
+return false; 
+if (VerificaSeaspnetFormValido() == true) {
+avisoAguarde(true);  
+return true; } 
+else 
+return false; 
+return VerificaSeaspnetFormValido();
+return true;
+}
+//]]>
+</script>
+
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="786373C9">
+	<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+	<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+	<input type="hidden" name="__VIEWSTATEENCRYPTED" id="__VIEWSTATEENCRYPTED" value="">
+</div>
+    <header tabindex="1" aria-label="cabeçalho da página">
+        <div id="prefeituraBar" class="prefeitura-bar">
+            <a href="http://www.capital.sp.gov.br/" tabindex="1">
+                <img src="../img/logo_portal.gif" alt="Portal da Prefeitura de São Paulo" class="logo-prefeitura-left"></a>
+            <img src="../img/logo_prefeitura.gif" alt="Logo da Prefeitura de São Paulo" class="logo-prefeitura-rigth" tabindex="-1">
+        </div>
+        <div class="bar-secretaria">
+            <div class="container">
+                <h2 class="title text-secretaria" tabindex="1">
+                Secretaria Municipal da Fazenda
+                
+                </h2>
+            </div>
+        </div>
+        
+        
+    </header>
+    <div class="container" tabindex="1" aria-label="corpo da página">
+        
+    <input name="ctl00$ConteudoPrincipal$hdnParmCertidao" type="hidden" id="ctl00_ConteudoPrincipal_hdnParmCertidao" value="">
+    <input name="ctl00$ConteudoPrincipal$__tpAudio" type="hidden" id="ctl00_ConteudoPrincipal___tpAudio" value="mp3">
+    <div id="ctl00_ConteudoPrincipal_pnlControle" ctrlid="" style="display: none;">
+	
+    <input type="hidden" name="ctl00$ConteudoPrincipal$9117615" id="ctl00_ConteudoPrincipal_9117615" value="5537354">
+</div>
+    <p>
+        &nbsp;</p>
+    <div class="panel panel-default box-shadow">
+        <div class="panel-heading">
+            <h3 class="panel-title" style="background: none">
+                <strong tabindex="1">Emissão de Certidão Conjunta de Tributos Municipais</strong>
+            </h3>
+        </div>
+        <table style="margin-left: 20px; width: 95%;">
+            <tbody><tr>
+                <td>
+                    <br>
+                    <strong tabindex="1">Escolha um tipo de certidão, informe o CPF/Raiz de CNPJ ou SQL e selecione Emitir</strong>
+                    <br>
+                    <br>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-inline">
+                                <div class="form-group">
+                                    <div id="ctl00_ConteudoPrincipal_pnlTipoCertidao">
+	
+                                        <strong tabindex="1">Tipo de Certidão: </strong>
+                                        <select name="ctl00$ConteudoPrincipal$ddlTipoCertidao" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ConteudoPrincipal$ddlTipoCertidao\',\'\')', 0)" id="ctl00_ConteudoPrincipal_ddlTipoCertidao" disabled="disabled" tabindex="1" class="form-control" aria-label="selecione o tipo de certidão a ser emitida (caixa de seleção)" style="width:300px;">
+		<option value="0">Escolha o tipo de certidão</option>
+		<option value="2">Certidão Tributária de IPTU</option>
+		<option selected="selected" value="1">Certidão Tributária Mobiliária</option>
+
+	</select>
+                                    
+</div>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="form-inline">
+                                <div class="form-group">
+                                    <div id="ctl00_ConteudoPrincipal_pnlCertidaoMobiliaria">
+	
+                                        <strong tabindex="1">Emissão de Certidão por: </strong>
+                                        <select name="ctl00$ConteudoPrincipal$ddlTipoDocumento" id="ctl00_ConteudoPrincipal_ddlTipoDocumento" tabindex="1" class="form-control" aria-label="selecione o tipo de pessoa/documento para emissão da certidão" style="width:110px;">
+		<option selected="selected" value="CNPJ">CNPJ</option>
+		<option value="CPF">CPF</option>
+
+	</select>
+                                    
+</div>
+                                </div>
+                            </div>
+                            <br>
+                            <div id="ctl00_ConteudoPrincipal_pnlCertidaoMobiliariaTextBox">
+	
+                                <div id="DivCNPJ" style="display: block;">
+                                    <div class="form-inline">
+                                        <div class="form-group">
+                                            <strong tabindex="1">Informe o número do CNPJ: </strong>
+                                            <input name="ctl00$ConteudoPrincipal$txtCNPJ" type="text" value="39.549.075/0001-61" id="ctl00_ConteudoPrincipal_txtCNPJ" tabindex="1" class="form-control" aria-label="número do CNPJ" ondragenter="javascript: return false;" corbackgroundinicial="White" corbackgrounderro="#FFFFE7" descricaocampo="CNPJ" obrigatorio="true" efetuavalidacao="true" exprregularvalidacao="" preencherzeroesquerda="false" oncontextmenu="javascript: return false;" onfocus="javascript: OnChangeAtribuiBKP(this); " onblur="javascript: ValidaCGC(this,true,GetProp('ctl00_ConteudoPrincipal_txtCNPJ','Obrigatorio'),GetProp('ctl00_ConteudoPrincipal_txtCNPJ','EfetuaValidacao'));  OnChangeVerifica(this);" style="text-align:right;" maxlength="18">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="DivCPF" style="display: none;">
+                                    <div class="form-inline">
+                                        <div class="form-group">
+                                            <strong tabindex="1">Informe o número do CPF: </strong>
+                                            <input name="ctl00$ConteudoPrincipal$txtCPF" type="text" id="ctl00_ConteudoPrincipal_txtCPF" tabindex="1" class="form-control" aria-label="número do CPF" ondragenter="javascript: return false;" corbackgroundinicial="White" corbackgrounderro="#FFFFE7" descricaocampo="Documento" obrigatorio="true" efetuavalidacao="true" exprregularvalidacao="" preencherzeroesquerda="false" oncontextmenu="javascript: return false;" onfocus="javascript: OnChangeAtribuiBKP(this); " onblur="javascript: ValidaCPF(this,true,GetProp('ctl00_ConteudoPrincipal_txtCPF','Obrigatorio'),GetProp('ctl00_ConteudoPrincipal_txtCPF','EfetuaValidacao'));  OnChangeVerifica(this);" style="text-align:right;" maxlength="14">
+                                        </div>
+                                    </div>
+                                </div>
+                            
+</div>
+                            
+                        </div>
+                        <div class="col-md-5">
+                            <div class="form-group">
+                                <div id="ctl00_ConteudoPrincipal_pnlCaptcha" tabindex="1" aria-label="informe o código de imagem para efetuar a consulta">
+	
+                                    <div style="width: 200px;">
+                                        <img id="ctl00_ConteudoPrincipal_imgCaptcha" src="../pgImagem.ashx" alt="Imagem Captcha" style="border-width:0px;">
+                                        <br>
+                                        <span id="ctl00_ConteudoPrincipal_Label1">Código da imagem:</span>
+                                        <br>
+                                        <input name="ctl00$ConteudoPrincipal$txtValorCaptcha" type="text" maxlength="4" id="ctl00_ConteudoPrincipal_txtValorCaptcha" tabindex="1" class="form-control" aria-label="Informe o código" style="width:90px;">
+                                        <a href="#" title="Ouvir Som" onclick="TocarAudio();" tabindex="1">Ouvir Som</a>
+                                        <br>
+                                        <a href="#" title="Gerar Novo Código" onclick="ReloadPage();" tabindex="1">Gerar Novo Código</a>
+                                        <br>
+                                        <span id="ctl00_ConteudoPrincipal_lblValidacao" tabindex="1" style="color:Maroon;font-size:Large;font-weight:bold;"></span>
+                                        <div id="divSom">
+                                        </div>
+                                    </div>
+                                
+</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group text-center">
+                            <input onclick="javascript: ValidaaspnetForm(true);" type="submit" name="ctl00$ConteudoPrincipal$btnEmitir" value="Emitir" id="ctl00_ConteudoPrincipal_btnEmitir" tabindex="1" class="btn btn-warning" aria-label="Clique para emitir a certidão" style="width:100px;">
+                            <input onclick="javascript: MsgErroTela = ''; " type="submit" name="ctl00$ConteudoPrincipal$btnLimpar" value="Limpar" id="ctl00_ConteudoPrincipal_btnLimpar" tabindex="1" class="btn btn-warning" aria-label="Clique para limpar dados informados" style="width:100px;">
+                            <input onclick="javascript: MsgErroTela = ''; " type="submit" name="ctl00$ConteudoPrincipal$btnVoltar" value="Sair" id="ctl00_ConteudoPrincipal_btnVoltar" tabindex="1" class="btn btn-warning" aria-label="clique para voltar à página anterior" style="width:100px;">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group text-center">
+                            <span id="ctl00_ConteudoPrincipal_lblMsgErro" tabindex="1" class="TXT2"></span>
+                        </div>
+                    </div>
+                </td>
+            </tr>
+        </tbody></table>
+    </div>
+    
+
+<script type="text/javascript">
+    $("#btnFecharModalCertidoes").click(function () {
+        $('#dvPopUpCertidoes').dialog("close");
+    });
+</script>
+
+
+    <input name="ctl00$ConteudoPrincipal$consentimento$__contribuinte" type="hidden" id="ctl00_ConteudoPrincipal_consentimento___contribuinte">
+<input name="ctl00$ConteudoPrincipal$consentimento$__tipoContribuinte" type="hidden" id="ctl00_ConteudoPrincipal_consentimento___tipoContribuinte">
+<input name="ctl00$ConteudoPrincipal$consentimento$__tokencac" type="hidden" id="ctl00_ConteudoPrincipal_consentimento___tokencac" value="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6WyJTRjk0MjFJIiwidXN1YXJpbyBkZSBpbnRlZ3JhY2FvIHNlbmhhIHdlYiAtIHNmOTQyMWkiXSwiaHR0cDovL3NjaGVtYXMucHJvZGFtLnNwLmdvdi5ici9zdHMvY2xhaW1zL0xvZ2luIjoic2Y5NDIxaSIsImh0dHA6Ly9zY2hlbWFzLnByb2RhbS5zcC5nb3YuYnIvc3RzL2NsYWltcy9TaXN0ZW1hIjoic2Y5NDIxIiwiaHR0cDovL3NjaGVtYXMucHJvZGFtLnNwLmdvdi5ici9zdHMvY2xhaW1zL0hpZXJhcnF1aWEiOiJ7XCJjZHNlbmhhcGFkcmFvXCI6bnVsbCxcImNkdXN1YXJpb1wiOm51bGwsXCJjaWhpZXJhcnF1aWF1c3VhcmlvXCI6MTk5ODU1LFwiY2loaWVyYXJxdWlhdXN1YXJpb2FsdGVyYWNhb1wiOjAsXCJjaWhpZXJhcnF1aWF1c3VhcmlvaW5jbHVzYW9cIjowLFwiY2l1c3VhcmlvXCI6MTEyNTM2LFwiY29kaWdvaGllcmFycXVpYVwiOjE0OTYsXCJjb2RpZ29oaWVyYXJxdWlhcGFpXCI6bnVsbCxcImR0YWx0ZXJhY2FvXCI6bnVsbCxcImR0aW5jbHVzYW9cIjpudWxsLFwiaW5hZG1pbmlzdHJhZG9yaGllcmFycXVpYVwiOmZhbHNlLFwibm9tZWhpZXJhcnF1aWFcIjpcIndlYnNlcnZpY2UgY29udHJvbGUgZGUgaW50ZWdyYWNhb1wiLFwibnJvcmRlbVwiOjAsXCJzaWdsYWhpZXJhcnF1aWFcIjpcIndzaVwifSIsImFkZnMxZW1haWwiOiJ0ZWNvcnJlYUBwcm9kYW0uc3AuZ292LmJyIiwiaHR0cDovL3NjaGVtYXMucHJvZGFtLnNwLmdvdi5ici9zdHMvY2xhaW1zL01vZGVsb0F1dG9yaXphY2FvIjoiMCIsImh0dHA6Ly9zY2hlbWFzLnByb2RhbS5zcC5nb3YuYnIvc3RzL2NsYWltcy9SZWN1cnNvcyI6ImtoTUFBQitMQ0FBQUFBQUFCQURObUUxdjFEQVFoditLbFJOSXEwaEZYT0JudE53UWg0azkyYnB5NHVDUEZJSDYzenYrMkNRcnA0c0tCK2UyR3R2SjQ5ZHZac2I3L1UvRHRaQm4vU0N0d3dHYXI2eXgvWmZQbis2YUUyc01jbStzWG9OdE43VWN4SVRXaG5HQmxodkpJYzZnT0Zobk5CUEl3Z1FOY2M0c3JaeFJoUm5PZUd4T3pTTjBVa2tIUW0rQ1hIeVRrNzVmWDNqWHZKeitHYTRGNWRxcEx4Z3BqQVlNSzFsWlQ1d2NLaE0vdllmNHlSc3BxakxMMGU2cG5GbUoraURhUnM1UzI0S3p2cUpjRStybHJFdGdHdlhLd1k0YktuNXJCbFdiYk1vMWxubUJoc0ZwSXlQc091K3lCNUQyRUx1WVFVa0Jwc0RQOFFOSWJwK0RQWHA1M3ZNRmhYMFdWbWhtY1h5RVoreHFFYlo1YktkS0xLaVFER0d0SDUyMkRObGxUWDM2Q1F3TVNJZjlkLzUxYWwzZEJTb3NqUkdqQWJVU1VNcG5FNXBCN2txWnNsa2F0OEc3a3piTVd3K1VMcW9pRzV6TVRpNWJrTk00amc1R2x6NjVpdFMyVS9ybnp0bkh1TWVVZWFNMXE5RWxWY0hoS0VnMGZGdllEWFZ5dzlXYU91d2Jwb09ySEJvZHBYZjB2UzdDUVZJNVlNeTdIemhNRUV0d1dQaXhIbnRvSTdhbmYzc1BoL0VKdFJCeTdEVVplQzZJdHdOMWtPSzFncGlVUE1PN2FobXdEaXhXN2N5V1BjVGNRZVRMdTI3V2trakx1QjdJRXA2YXQ5OTVlOHR5WUtObWxZNkcvTDZraUtzTjVQSlJzWU9JYjA1YTR5K091V25ZVjFuUlUwT3VabmxtK01uUk9OblRWQ3FHOUdhaVZGVTNRWVRPMzNCS0d0K1U3bU5vYjNEVzU5c2V6N3hybzh5dUZ0VkFEOG43eld2cm1yZ3hpRTZQbGp4WkpsOEJZeW1xV0Q0dmV3Z2lsamZBSEdmYWsrKzcrRzhNOEpCbUFuRnhGdjlKLytNVmdaZWgyWklUQUFBPSIsInJvbGUiOiJmUm9BQUIrTENBQUFBQUFBQkFDZFdNdU80ellRdk9jckNKOTJnZDBGcVRmekVUbmtHZ1FEbXFKdGJpUlJRMUxPSWtIK1BVMUtub2N4TXRrN3A0RnNkNG45cUtybUgvOGVwSDY2YUdXRmZWNjBlRHJiWlRhSFg4bWhwa1Z4K0hLWXh0ZEhRaXJuREJHR09PMjhHZ1g1V3gxSE1aT3Z4SjE0MWJYd2ZhZjlJcVNJMy8vdDk4Ti9YM1lCU2xaMkh3UDg4Z1pCaWw1UEd3Q3JVQUM4by9YT0NZaVlOWkVYSmY4eWl3Y002d0V5Z0hSdHdZbUNqOE0vT0xTV040L1Fla1gwNU5YWmhuREVpZXQycUFZSlU3ZjBJY3k3MUhrbEFTWThCN0NlTnJSQW5xbmptV0RPczZZcUk1alFIb2xDMjBjbzh4d3FDYUc5OFZlSGJBSDJzQVhlaHlZL3dnUGVOZkJBTHM0YjBtT1AwckdIVGZBeEhnOXBrMzVCbncyUnRnMkxVM2d3cXY2c0hQSmtaYjJiU1F2Qkl1Um9KdTJOMWRNWm11LzRNbEJJb0tiYzVSMHBaaTh2Z3N6VzlHSUVBRGdUalRTQ0FkaHRhaE9tMUF3WFF5WkJ6TkVLRXFhbXFCZ0tvTzNpRHg0enB6Z3E2eGRBZ09PTW9qY3VaTXN5WHBiWWJHVmdEWlRSS25LQWR0SllIQUlyOWdqbkRRSVU1Q3BnWE03YWl3R3lOdENDSXN0Q3Eyd2NDODNXQjhKZXdzbXc1YS8zKytzRjV5b0dIWWs2dGxpTGJURldwYlh6S0p3Sy9UYUhENFJicDZYdWNOTlNsblc2L3NmK3RJbE5pNU5vWHBSN1EvODIrcmhHYjZMY1l0NmRwU3YrOHp6Q012cEpDa25tWVhGazA4akFtUjF1Mmp2NHk4RHBSWFF4ZlZGU1hQeWlxYXAwZkRsdS9kTTB1T2c4NSsxdkZhNEtKRHZST3VQZFZhOVhubVc0Q2tObTBsTW1yWUZmYmErUHRUOU5zNjhVTjRDZU1oWkU5YXlNRStNc3NPbFBreEVvbmJ0NTdNakZxUGpwQXZURGZDTWZaSDQ2dXVkMjNrVDNjclBXZGN2SkorM2NSUnkxVjErZCtveENhNW9NSWVvWHVXV3FRcDZGRlh0dTZqWDZTVWpZZUc3R0hjZWwwSzNwVXV2Wkx6Rjh6Umh1MUNCOG1xcW5rN3BWR2lsb1JabnVvOGxjemVzSlFBNXdWTlJ4bnBheVdUMnYwZXNTUjZQUVBlbjBBLzJYUEZobU9RbUZkQlVaMVoydGtpTDQ0OVh0U1JubmJxS2M0VExGYVpFbWJhdWVGMlgxcUNiWVkwTFhydkxER0pKQm1neTc1UG9idzlhNHFzRFVwVS9pMUtsZnZlczY0b3FvSDBvdXdaMmR3TS9pR0JjTWN3Nmlyb3F3QmNJbVkrT0hUdGtyV0U2c2RjNllTYWVtaTNncFVLQjQ5Z1JtNUE0bzFkdnA2WXlVaFo2WnRNQ0d1QngzTWROeG1wNTBkL1p4UER4cktTNDhpRjVhdHAxV3A1dXh4RTFmV2RVNTRjOWZRYlEvVGNmaE04RDBDOFVPWHBmanpBQkdCTUc3Q2xvajk2Q1NaNGkzMHlOc1hGRlN2MU5lSXUvZmFKdlIvdG9KYWRSNlA0WGR0SUUrY2tyaERHaTJtMkFod0Mwb3ZINXdGZkV1UE96eDJ6S0tYZC9hTElSL1ROZ2U1RXhMaW5NZGRZNVV1TzlGVVhYaEVxcEhGcmhNT3pMUXQ0NFdZYmV5eGl2bkRkS0NzNHdFbVcyVXF3TFhvYUJ0R2NTNTNNeDNnK1NocHM2Z3ordE5PaXZrYnQ3UmRQSkIrZ2QxRGpjeTIrMFNlZ0QySnhna0s2cWlWR1FXTUFCNmN0THFlTGw5NmhocllXL0JYVEUyTGJ1ZlpyRHozM3JsamdNc2NVcmpXZ2ZDM2JkK0NEY2FyNjhHZDlYYWR0MTlKZU0vd1l1OEppVGVmSytTdFhwOVRDTzI5OXZIQndCZUkrZVRGZmNVRDQxR0tXWGZ5Tm5PVDJhRzM0Q3BVY2lMNS9XUzRXM1lRSDBzRExrMGsxc0dIMTBhRER6NE02Zk5KUFJIQ0gvK0QyalRLdlo5R2dBQSIsIm5iZiI6MTc3OTgwODQzOCwiZXhwIjoxNzc5ODA5MDM4LCJpYXQiOjE3Nzk4MDg0MzgsImlzcyI6Imh0dHA6Ly9jYWNwbHVzLnByb2RhbSIsImF1ZCI6Imh0dHA6Ly82NTcxMzM4OS0xYzJjLTRhYzAtYTdjOS0xNTYzOWE2NmM2YjEifQ.JxhsGCZusaxD5oz-ZYz32b2Io7TJVrUayV5dirVddBw">
+
+
+<script type="text/javascript" src="https://unpkg.com/@webcomponents/webcomponentsjs@2.4.3/webcomponents-bundle.js"></script>
+
+<script src="https://senhaweb.prefeitura.sp.gov.br/prodam.cdn.senhaweb/src/consentimento-1.0.2.js" type="module"></script>
+
+
+
+<script type="text/javascript">
+        
+    function posProcessamentoComponenteLgpd() {
+        var botaoSairSenhaWeb = document.querySelector("input[type='submit'][value='Sair'][id='ctl00_ctl00_HeadersEMenus_SenhaWebSquare1_SwebBtnSignOut']");
+        if (botaoSairSenhaWeb != undefined) {
+            botaoSairSenhaWeb.click();
+        }
+        else {
+            avisoAguarde(true);
+        }        
+    }
+
+    function initConsentimento() {
+        var consentimento = document.querySelector('prodamsp-componente-consentimento');
+
+        consentimento.addEventListener
+        ("AutorizarCookiesEPolitica",
+            function (e) {
+                console.log(e);
+            }
+        );
+
+        consentimento.addEventListener
+        ("AutorizarCookiesNecessariosEPolitica",
+            function (e) {
+                console.log(e);
+
+            }
+        );
+
+        consentimento.addEventListener
+        ("SalvarConsentimento",
+            function (e) {
+                console.log(e);
+                if (e.detail.key.CodRetorno == "889") {
+                    posProcessamentoComponenteLgpd();
+                }
+            }
+        );
+
+            consentimento.addEventListener
+        ("SairSemAutorizar",
+            function (e) {
+                console.log(e);
+                posProcessamentoComponenteLgpd();
+            });
+    }
+
+    initConsentimento();
+
+</script>   
+
+    </div>
+
+    <input type="hidden" name="ctl00$hdnUrlDefault" id="ctl00_hdnUrlDefault" value="/certidoes/Default.aspx/VerificaJanejaSessao">
+
+    
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+
+<script type="text/javascript">
+//<![CDATA[
+if(document.getElementById('divProcessando')) 
+document.getElementById('divProcessando').style.display = 'none';
+//]]>
+</script>
+<script type="text/javascript"> 
+$(document).ready(function(){ 
+ $('#ctl00_ConteudoPrincipal_txtCNPJ').mask('00.000.000/0000-00'); 
+ $('#ctl00_ConteudoPrincipal_txtCPF').mask('000.000.000-00'); 
+ $('#ctl00_ConteudoPrincipal_txtSQL').mask('000.000.0000-0'); 
+ }); 
+</script> 
+<script type="text/javascript">
+function VerificaSeaspnetFormValido() {
+  if ((MsgErroTela != '') || !FlagaspnetFormValidoComplem) {
+    if (FlagaspnetFormValidoComplem) alert('Existem inconsistências no formulário. Favor verifique.\n\n' + MsgErroTela); 
+    MsgErroTela = '';
+    FlagaspnetFormValidoComplem = true;
+    return false;
+  }
+  return true;
+}
+</script> 
+<script type="text/javascript">
+  ValidaaspnetForm(true);
+</script> 
+<script type="text/javascript">window.document.getElementsByName('PageProdamSPPosicao')[0].id='PageProdamSPPosicao';</script><script type="text/javascript">window.document.getElementsByName('PageProdamSPFocado')[0].id='PageProdamSPFocado';</script><script type="text/javascript">
+function PageProdamSPSalvaPosicao() {
+  document.getElementById('PageProdamSPPosicao').value = 'Form=' + (document.pageXOffSet == 'undefined' ? document.pageXOffSet : document.body.scrollLeft) + ';' + (document.pageYOffSet == 'undefined' ? document.pageYOffSet : document.body.scrollTop) + '/'; 
+  try { 
+      document.getElementById('PageProdamSPFocado').value = document.activeElement.id;
+  } 
+  catch (ex) { 
+      document.getElementById('PageProdamSPFocado').value = '';
+  } 
+  setTimeout('PageProdamSPSalvaPosicao()',10);
+}
+PageProdamSPSalvaPosicao();
+</script>
+<script type="text/javascript">
+  scrollTo(0, 0);
+  try   {      if ((document.getElementById('ctl00_ConteudoPrincipal_btnEmitir').type.toLowerCase() == 'text')     ||          (document.getElementById('ctl00_ConteudoPrincipal_btnEmitir').type.toLowerCase() == 'password') ||           (document.getElementById('ctl00_ConteudoPrincipal_btnEmitir').type.toLowerCase() == 'select')   ||           (document.getElementById('ctl00_ConteudoPrincipal_btnEmitir').type.toLowerCase() == 'textarea'))           {           document.getElementById('ctl00_ConteudoPrincipal_btnEmitir').focus();           }  }   catch (e){  }; 
+</script>
+<script type="text/javascript" src="../framework/generico/Generico.js"> </script>
+<script type="text/javascript" src="../framework/generico/ValidaCGC.js"> </script>
+<script type="text/javascript" src="../framework/generico/ValidaCPF.js"> </script>
+</form>
+    <div class="footer-container">
+        <footer class="footer-secretaria" tabindex="1" aria-label="Rodapé da pagina">
+            <ul>
+                <li class="noappear"><span id="ctl00_labelvers" style="color:Black;">20250221-PA-2-15042026144221</span></li>
+                <li class="appear" tabindex="1">Copyright Secretaria Municipal da Fazenda</li>
+                <li class="appear" tabindex="1"><a href="javascript:openJanela('http://www.prefeitura.sp.gov.br/cidade/secretarias/fazenda/atendimento/index.php?p=3207', 'Prefeitura de São Paulo', null, null, null);" id="ctl00_linkExpediente">Expediente</a></li>
+                <li class="appear" tabindex="1"><a href="javascript:openJanela('http://www.prefeitura.sp.gov.br/cidade/secretarias/fazenda/atendimento/', 'Prefeitura de São Paulo', null, null, null);" id="ctl00_linkFaleConosco">Fale Conosco</a></li>
+                <li class="appear" tabindex="1"><a href="javascript:openJanela('https://sp156.prefeitura.sp.gov.br/portal', 'Prefeitura de São Paulo', null, null, null);" id="ctl00_linkSac">SAC</a></li>
+                <li class="appear" tabindex="1"><img src="../img/logoProdam.png" alt="Prodam" style="margin: -10px 0px 0px;" title="Hospedagem e desenvolvimento"></li>
+            </ul>
+        </footer>
+    </div>
+
+<div tabindex="-1" role="dialog" aria-modal="true" class="ui-dialog ui-corner-all ui-widget ui-widget-content ui-front ui-draggable" aria-describedby="dvPopUpCertidoes" aria-labelledby="ui-id-1" style="height: auto; width: 570px; top: 352.5px; left: 667.5px; display: block; z-index: 101;"><div class="ui-dialog-titlebar ui-corner-all ui-widget-header ui-helper-clearfix ui-draggable-handle"><span id="ui-id-1" class="ui-dialog-title">Emissão de certidão</span><button type="button" class="ui-dialog-titlebar-close"></button></div><div id="dvPopUpCertidoes" style="width: auto; min-height: 0px; max-height: none; height: 192.4px; overflow: hidden;" tabindex="1" aria-label="Janela de emissão de certidões" class="ui-dialog-content ui-widget-content">
+    <div class="row">
+        <div class="col-md-12 center-block text-center">
+            <span id="lblTituloModalCertidao" tabindex="1">ATENÇÃO!</span>
+            <br>
+            <br>
+        </div>
+    </div>
+    <div class="row">
+    <center>
+        <iframe id="jnlMsg" src="../forms/frmEmissaoCertidoes.aspx?parm=0a00c7f8514be2209b38ce5a09a5dd3e13f3d97ac5459ac8b49548d714a3ffd5c5e15932e55dc97318588f6cca3aecfab6e9e1be804b4c4547a26d18786e9190" style="border: 0 none; overflow: hidden;" tabindex="1" width="513" height="96"></iframe>
+    </center>
+    </div>
+    <div class="row" style="text-align:center;">
+         <img id="imgAguardeCertidao" src="../img/Aguarde.gif" alt="Aguarde..." style="display: none;">
+         <input type="button" id="btnFecharModalCertidoes" class="btn btn-warning" title="Fechar esta janela" value="Fechar" style="" tabindex="1" aria-label="Fechar a janela de emissão de certidões e voltar a tela anterior">
+    </div>
+</div></div><div class="ui-widget-overlay ui-front" style="z-index: 100;"></div></body></html>
