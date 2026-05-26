@@ -36,7 +36,7 @@ class TestCertificadoSaoPauloExtractorWithRealPdf:
             base64_str = base64.b64encode(f.read()).decode("utf-8")
 
         extractor = CertificadoSaoPauloExtractor(base64_pdf=base64_str)
-        assert extractor.get_document_type() == "Certidão Negativa"
+        assert extractor.get_document_type() == "Certidão Negativa Municipal"
         assert extractor.get_identifier() == "0952430 - 2026"
         assert extractor.get_expiration_date() == date(2026, 11, 17)
         assert extractor.get_supplier().cnpj == "39.549.075/"
@@ -48,7 +48,7 @@ class TestCertificadoSaoPauloExtractorWithRealPdf:
             base64_str = base64.b64encode(f.read()).decode("utf-8")
 
         extractor = CertificadoSaoPauloExtractor(base64_pdf=base64_str)
-        assert extractor.get_document_type() == "Certidão Negativa"
+        assert extractor.get_document_type() == "Certidão Negativa Municipal"
         assert extractor.get_identifier() == "0968835 - 2026"
         assert extractor.get_expiration_date() == date(2026, 11, 18)
         assert extractor.get_supplier().cnpj == "10.711.572/"
@@ -60,7 +60,7 @@ class TestCertificadoSaoPauloExtractorWithRealPdf:
             base64_str = base64.b64encode(f.read()).decode("utf-8")
 
         extractor = CertificadoSaoPauloExtractor(base64_pdf=base64_str)
-        assert extractor.get_document_type() == "Certidão Negativa"
+        assert extractor.get_document_type() == "Certidão Negativa Municipal"
         assert extractor.get_identifier() == "0968826 - 2026"
         assert extractor.get_expiration_date() == date(2026, 11, 18)
         assert extractor.get_supplier().cnpj == "12.517.413/"

@@ -57,7 +57,7 @@ class CertificadoSaoPauloExtractor(DocumentExtractorPort):
         return dto_supplier.Supplier(cnpj=self._get_supplier_cnpj())
 
     def get_document_type(self) -> str:
-        return "Certidão Negativa"
+        return "Certidão Negativa Municipal"
 
     def get_identifier(self) -> str:
         """
