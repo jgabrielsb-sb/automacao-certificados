@@ -6,3 +6,4 @@ from .document_federal_downloader import DocumentFederalDownloader
 from .document_delmiro_downloader import DocumentDelmiroDownloader
 from .document_penedo_downloader import DocumentPenedoDownloader
 from .document_sao_paulo_downloader import DocumentSaoPauloDownloader
+from .document_caruaru_downloader import DocumentCaruaruDownloader
