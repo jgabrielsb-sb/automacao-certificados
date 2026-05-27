@@ -8,10 +8,10 @@ from automacao_certificados.config import settings
 import os
 
 HEADLESS = settings.headless
+download_dir = os.path.abspath("downloads")
 
 def get_options():
     options = webdriver.ChromeOptions()
-    download_dir = os.path.abspath("downloads")
 
     prefs = {
         "download.default_directory": download_dir,
@@ -37,5 +37,14 @@ def get_options():
     return options
 
 def get_global_webdriver():
-    return webdriver.Chrome(options=get_options())
+    driver = webdriver.Chrome(options=get_options())
+    driver.execute_cdp_cmd(
+        "Browser.setDownloadBehavior",
+        {
+            "behavior": "allow",
+            "downloadPath": str(download_dir),
+            "eventsEnabled": True,
+        },
+    )
+    return driver
 
