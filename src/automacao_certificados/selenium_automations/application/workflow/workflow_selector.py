@@ -1,7 +1,4 @@
 from automacao_certificados.selenium_automations.application.workflow.factories import *
-from automacao_certificados.selenium_automations.application.workflow.factories.federal_workflow_factory import FederalWorkflowFactory
-from automacao_certificados.selenium_automations.application.workflow.factories.delmiro_workflow_factory import DelmiroWorkflowFactory
-
 from automacao_certificados.selenium_automations.core.models import *
 from automacao_certificados.selenium_automations.application import *
 from automacao_certificados.selenium_automations.core.interfaces import *
@@ -60,12 +57,18 @@ class WorkflowSelector:
         
         if municipio == "ARAPIRACA":
             return ArapiracaWorkflowFactory().get_workflow()
-        if municipio == "MACEIO":
+        elif municipio == "MACEIO":
             return MaceioWorkflowFactory().get_workflow()
-        if municipio == "DELMIRO GOUVEIA":
+        elif municipio == "DELMIRO GOUVEIA":
             return DelmiroWorkflowFactory().get_workflow()
-        if municipio == "PENEDO":
+        elif municipio == "PENEDO":
             return PenedoWorkflowFactory().get_workflow()
+        elif municipio == "SAO PAULO":
+            return SaoPauloWorkflowFactory().get_workflow()
+        elif municipio == "CARUARU":
+            return CaruaruWorkflowFactory().get_workflow()
+        elif municipio == "PALMEIRA DOS INDIOS":
+            return PalmeiraDosIndiosWorkflowFactory().get_workflow()
         else:
             raise MunicipioNotSupportedException("there is no workflow to download the certificate for the given municipality: {}".format(municipio))
 

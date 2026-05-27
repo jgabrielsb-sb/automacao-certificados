@@ -1,7 +1,4 @@
-from automacao_certificados.selenium_automations.composition.container import Container
+from automacao_certificados.selenium_automations.application.workflow.factories import PalmeiraDosIndiosWorkflowFactory
 
-container = Container()
-
-api_requester = container.adapter_factory.create_receita_api_requester()
-company = api_requester.get_company(cnpj='12243697000100')
-print(company)
+workflow = PalmeiraDosIndiosWorkflowFactory().get_workflow()
+print(workflow.run(cnpj="07135719000189"))

@@ -9,3 +9,4 @@ from .ppe_api_requester import (
 )
 from .receita_api_requester import ReceitaAPIRequester
 from .direct_data_api_requester import DirectDataAPIRequester
+from .groq_api_requester import GroqAPIRequester

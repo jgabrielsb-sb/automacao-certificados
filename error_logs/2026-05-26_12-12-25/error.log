@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/.venv/lib/python3.11/site-packages/botasaurus/browser_decorator.py", line 199, in run_task
+    result = func(driver, data)
+             ^^^^^^^^^^^^^^^^^^
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/src/automacao_certificados/selenium_automations/application/workflow/factories/sao_paulo_workflow_factory.py", line 39, in _task
+    ).run(cnpj=data)
+      ^^^^^^^^^^^^^^
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/src/automacao_certificados/selenium_automations/application/workflow/workflow.py", line 107, in run
+    document_downloader_output = self.perform_download(
+                                 ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/src/automacao_certificados/selenium_automations/application/workflow/workflow.py", line 42, in perform_download
+    output = self.document_downloader.run(cnpj)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/src/automacao_certificados/selenium_automations/core/interfaces/document_downloader.py", line 44, in run
+    validate_cnpj(input.cnpj)
+  File "/home/jgabrielsb/Documents/Programming/Sebrae/automacao-certificados/src/automacao_certificados/selenium_automations/utils/utils.py", line 16, in validate_cnpj
+    raise ValueError("cnpj must be a number")
+ValueError: cnpj must be a number
