@@ -1,4 +1,4 @@
-from automacao_certificados.selenium_automations.application.workflow.factories import CaruaruWorkflowFactory
+from automacao_certificados.selenium_automations.application.workflow.factories import PalmeiraDosIndiosWorkflowFactory
 
-workflow = CaruaruWorkflowFactory().get_workflow()
-print(workflow.run(cnpj="10091536000113"))
+workflow = PalmeiraDosIndiosWorkflowFactory().get_workflow()
+print(workflow.run(cnpj="07135719000189"))

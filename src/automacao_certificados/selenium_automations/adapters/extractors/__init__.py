@@ -7,3 +7,4 @@ from .certificado_delmiro_extractor import CertificadoDelmiroExtractor
 from .certificado_penedo_extractor import CertificadoPenedoExtractor
 from .certificado_sao_paulo_extractor import CertificadoSaoPauloExtractor
 from .certificado_caruaru_extractor import CertificadoCaruaruExtractor
+from .certificado_palmeira_dos_indios_extractor import CertificadoPalmeiraDosIndiosExtractor
