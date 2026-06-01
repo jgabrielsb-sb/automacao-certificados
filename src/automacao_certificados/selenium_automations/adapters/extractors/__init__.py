@@ -9,3 +9,4 @@ from .certificado_sao_paulo_extractor import CertificadoSaoPauloExtractor
 from .certificado_caruaru_extractor import CertificadoCaruaruExtractor
 from .certificado_palmeira_dos_indios_extractor import CertificadoPalmeiraDosIndiosExtractor
 from .certificado_salvador_extractor import CertificadoSalvadorExtractor
+from .certificado_atalaia_extractor import CertificadoAtalaiaExtractor
