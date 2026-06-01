@@ -1,1 +1,2 @@
 from .groq_image_processor import GroqImageProcessor
+from .groq_single_letter_image_processor import GroqSingleLetterImageProcessor
