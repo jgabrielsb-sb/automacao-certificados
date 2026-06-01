@@ -110,7 +110,7 @@ class TestCertificadoAtalaiaExtractor:
 
     def test_if_get_document_type_returns_correct_document_type(self):
         extractor = CertificadoAtalaiaExtractor(driver=Mock(spec=WebDriver))
-        assert extractor.get_document_type() == "Certidão Municipal Atalaia"
+        assert extractor.get_document_type() == "Certidão Negativa Municipal"
 
 
 class TestCertificadoAtalaiaExtractorRun:
@@ -124,7 +124,7 @@ class TestCertificadoAtalaiaExtractorRun:
         document = extractor.run()
 
         assert document.supplier.cnpj == "16.682.715/0001-01"
-        assert document.document_type == "Certidão Municipal Atalaia"
+        assert document.document_type == "Certidão Negativa Municipal"
         assert document.identifier == "8733"
         assert document.expiration_date == date(2026, 7, 1)
 

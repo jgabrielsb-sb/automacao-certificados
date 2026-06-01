@@ -31,7 +31,7 @@ class CertificadoAtalaiaExtractor(DocumentExtractorPort):
         return dto_supplier.Supplier(cnpj=self._get_supplier_cnpj())
 
     def get_document_type(self) -> str:
-        return "Certidão Municipal Atalaia"
+        return "Certidão Negativa Municipal"
 
     def get_identifier(self) -> str:
         try:
