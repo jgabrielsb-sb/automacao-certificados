@@ -33,12 +33,16 @@ class CertificadoCaixaExtractor(DocumentExtractorPort):
         :return: The supplier name.
         :rtype: str
         """
+        # import time
+        # time.sleep(5000)
         try:
             razao_social = WebDriverWait(self.driver, 3).until(
                 EC.presence_of_element_located(
                     (
                         By.XPATH, 
-                        "//strong[normalize-space()='Razão Social:']/ancestor::td/following-sibling::td//span[@class='valor']")
+                        #"//strong[normalize-space()='Razão Social:']/ancestor::td/following-sibling::td//span[@class='valor']"),
+                        "//*[@id='mainForm']/table[2]/tbody/tr/td/table[2]/tbody/tr[4]/td[2]/span"
+                    )
                 )
             ).text.strip()
             return razao_social
@@ -113,14 +117,16 @@ class CertificadoCaixaExtractor(DocumentExtractorPort):
         :rtype: date
         """
         import re
-
+        # import time
+        # time.sleep(5000)
         try:
             # Get full text of the <font> that contains "Validade:" and strip the label
             validade_full = WebDriverWait(self.driver, 3).until(
                 EC.presence_of_element_located(
                     (
                         By.XPATH, 
-                        "//strong[normalize-space()='Validade:']/parent::font"
+                        #"//strong[normalize-space()='Validade:']/parent::font",
+                        "//*[@id='mainForm']/table[2]/tbody/tr/td/table[2]/tbody/tr[12]/td"
                     )
                 )
             ).text
