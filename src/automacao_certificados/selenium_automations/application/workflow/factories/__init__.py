@@ -9,5 +9,6 @@ from .sao_paulo_workflow_factory import SaoPauloWorkflowFactory
 from .caruaru_workflow_factory import CaruaruWorkflowFactory
 from .palmeira_dos_indios_workflow_factory import PalmeiraDosIndiosWorkflowFactory
 from .federal_workflow_factory import FederalWorkflowFactory
+from .salvador_workflow_factory import SalvadorWorkflowFactory
 
-__all__ = ['WorkflowFactory', 'AlagoasWorkflowFactory', 'MaceioWorkflowFactory', 'ArapiracaWorkflowFactory', 'DelmiroWorkflowFactory', 'FGTSWorkflowFactory', 'PenedoWorkflowFactory', 'SaoPauloWorkflowFactory', 'CaruaruWorkflowFactory', 'PalmeiraDosIndiosWorkflowFactory', 'FederalWorkflowFactory']
+__all__ = ['WorkflowFactory', 'AlagoasWorkflowFactory', 'MaceioWorkflowFactory', 'ArapiracaWorkflowFactory', 'DelmiroWorkflowFactory', 'FGTSWorkflowFactory', 'PenedoWorkflowFactory', 'SaoPauloWorkflowFactory', 'CaruaruWorkflowFactory', 'PalmeiraDosIndiosWorkflowFactory', 'FederalWorkflowFactory', 'SalvadorWorkflowFactory']

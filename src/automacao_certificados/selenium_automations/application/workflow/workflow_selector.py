@@ -69,6 +69,8 @@ class WorkflowSelector:
             return CaruaruWorkflowFactory().get_workflow()
         elif municipio == "PALMEIRA DOS INDIOS":
             return PalmeiraDosIndiosWorkflowFactory().get_workflow()
+        elif municipio == "SALVADOR":
+            return SalvadorWorkflowFactory().get_workflow()
         else:
             raise MunicipioNotSupportedException("there is no workflow to download the certificate for the given municipality: {}".format(municipio))
 

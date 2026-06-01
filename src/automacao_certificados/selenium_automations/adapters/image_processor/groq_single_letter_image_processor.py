@@ -34,9 +34,13 @@ class GroqSingleLetterImageProcessor(ImageProcessorPort):
                     "content": [
                         {"type": "text",
                          "text": (
-                            "The image contains only ONE LETTER or ONE NUMBER. "
-                            "Per image, you must return ONLY the one letter or one number that the image contains."
-                            "DON'T SEND MORE THAN ONE LETTER OR ONE NUMBER PER IMAGE."
+                            "This is a captcha image containing exactly ONE alphanumeric character — "
+                            "either a single letter (A-Z) or a single digit (0-9). "
+                            "Your response must be that single character and nothing else. "
+                            "If the character is a letter, always return it in UPPERCASE. "
+                            "Do NOT output punctuation, symbols, spaces, or any explanation. "
+                            "Valid responses are only: an uppercase letter (A-Z) or a digit (0-9). "
+                            "Characters like '.', ',', '!', '@', '#', '?', '-' are NEVER correct answers."
                          )},
                         {"type": "image_url",
                          "image_url": {"url": f"data:image/png;base64,{base64_img}"}}
@@ -45,7 +49,7 @@ class GroqSingleLetterImageProcessor(ImageProcessorPort):
                 model=self.model,
             )
 
-            text = chat.choices[0].message.content.strip()
+            text = chat.choices[0].message.content.strip().upper()
             return ImageProcessorOutput(text=text)
         except AuthenticationError as e:
             raise AuthenticationException(

@@ -1,4 +1,8 @@
-from automacao_certificados.selenium_automations.application.workflow.factories import PalmeiraDosIndiosWorkflowFactory
+from automacao_certificados.selenium_automations.application.workflow.factories import SalvadorWorkflowFactory
 
-workflow = PalmeiraDosIndiosWorkflowFactory().get_workflow()
-print(workflow.run(cnpj="07135719000189"))
+import time
+
+
+workflow = SalvadorWorkflowFactory().get_workflow()
+print(workflow.run(cnpj="05144757000172"))
+   
