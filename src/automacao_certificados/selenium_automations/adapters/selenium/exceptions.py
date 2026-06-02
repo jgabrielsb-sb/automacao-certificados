@@ -120,3 +120,18 @@ class CNPJNotFoundException(SeleniumAdapterException):
         super().__init__(
             f"CNPJ not found error: the CNPJ {cnpj_value} is not found."
         )
+
+class CertidaoNaoDisponivelException(SeleniumAdapterException):
+    """
+    Exception for when the certificate is not available for the given CNPJ.
+    """
+    def __init__(
+        self,
+        cnpj_value: str,
+    ):
+        if not isinstance(cnpj_value, str):
+            raise ValueError("cnpj_value must be a string")
+
+        super().__init__(
+            f"Certificate not available error: the certificate is not available for CNPJ {cnpj_value}."
+        )

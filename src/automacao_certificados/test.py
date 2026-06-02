@@ -1,5 +1,7 @@
-from automacao_certificados.selenium_automations.application.workflow.factories import AtalaiaWorkflowFactory
+from automacao_certificados.selenium_automations.application.workflow.factories import (
+    SaoSebastiaoWorkflowFactory,
+)
 
-workflow = AtalaiaWorkflowFactory().get_workflow()
-print(workflow.run(cnpj="16682715000101"))
+workflow = SaoSebastiaoWorkflowFactory().get_workflow()
+print(workflow.run(cnpj="67061468000167").download_output_result)
    

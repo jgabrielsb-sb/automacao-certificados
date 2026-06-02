@@ -11,5 +11,21 @@ from .palmeira_dos_indios_workflow_factory import PalmeiraDosIndiosWorkflowFacto
 from .federal_workflow_factory import FederalWorkflowFactory
 from .salvador_workflow_factory import SalvadorWorkflowFactory
 from .atalaia_workflow_factory import AtalaiaWorkflowFactory
+from .sao_sebastiao_workflow_factory import SaoSebastiaoWorkflowFactory
 
-__all__ = ['WorkflowFactory', 'AlagoasWorkflowFactory', 'MaceioWorkflowFactory', 'ArapiracaWorkflowFactory', 'DelmiroWorkflowFactory', 'FGTSWorkflowFactory', 'PenedoWorkflowFactory', 'SaoPauloWorkflowFactory', 'CaruaruWorkflowFactory', 'PalmeiraDosIndiosWorkflowFactory', 'FederalWorkflowFactory', 'SalvadorWorkflowFactory']
+__all__ = [
+    'WorkflowFactory',
+    'AlagoasWorkflowFactory',
+    'MaceioWorkflowFactory',
+    'ArapiracaWorkflowFactory',
+    'DelmiroWorkflowFactory',
+    'FGTSWorkflowFactory',
+    'PenedoWorkflowFactory',
+    'SaoPauloWorkflowFactory',
+    'CaruaruWorkflowFactory',
+    'PalmeiraDosIndiosWorkflowFactory',
+    'FederalWorkflowFactory',
+    'SalvadorWorkflowFactory',
+    'AtalaiaWorkflowFactory',
+    'SaoSebastiaoWorkflowFactory',
+]
