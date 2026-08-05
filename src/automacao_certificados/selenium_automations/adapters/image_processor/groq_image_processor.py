@@ -1,7 +1,9 @@
 from automacao_certificados.selenium_automations.core.interfaces import *
 from automacao_certificados.selenium_automations.core.exceptions import *
 from automacao_certificados.selenium_automations.core.models import *
+
 from groq import Groq, AuthenticationError, NotFoundError
+import re
 
 SERVICE_NAME = "Groq"
 
@@ -9,7 +11,7 @@ class GroqImageProcessor(ImageProcessorPort):
     def __init__(
         self,
         client: Groq,
-        model: str = "meta-llama/llama-4-scout-17b-16e-instruct",
+        model: str = "qwen/qwen3.6-27b",
     ):
         """
         The groq image processor is an implementation of the image processor port 
@@ -41,6 +43,7 @@ class GroqImageProcessor(ImageProcessorPort):
         :raises NotFoundError: If the model is not found.
         :raises UnexpectedImageProcessingException: If an unexpected error occurs.
         """
+
         try:
             base64_img = input.base64_img
             chat = self.client.chat.completions.create(
@@ -55,8 +58,8 @@ class GroqImageProcessor(ImageProcessorPort):
                 }],
                 model=self.model,
             )
-
-            text = chat.choices[0].message.content.strip()
+            text = chat.choices[0].message.content
+            text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
             return ImageProcessorOutput(text=text)
         except AuthenticationError as e: # API KEY is invalid
             raise AuthenticationException(
