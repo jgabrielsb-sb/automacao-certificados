@@ -84,7 +84,7 @@ class DownloadPage(DownloadPagePort):
             EC.presence_of_element_located(locators.DIV_ALERTA_LOCATOR)
         )
         
-        if div_alerta.text is not "":
+        if div_alerta.text != "":
             raise DownloadPageError(div_alerta.text)
 
     def _go_to_certidao_page_executor(self) -> BaseExecutor:
