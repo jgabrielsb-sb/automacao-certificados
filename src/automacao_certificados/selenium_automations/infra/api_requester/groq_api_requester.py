@@ -1,3 +1,5 @@
+import re
+
 from groq import Groq
 
 class GroqException(Exception):
@@ -14,7 +16,7 @@ class GroqAPIRequester:
         self._client = Groq(api_key=self._groq_api_key)
         
     def _get_from_base64(self, base64_img: str) -> str:
-        chat = self._client.chat.completions.create(
+        chat = self.client.chat.completions.create(
             messages=[{
                 "role": "user",
                 "content": [
@@ -24,9 +26,11 @@ class GroqAPIRequester:
                      "image_url": {"url": f"data:image/png;base64,{base64_img}"}}
                 ],
             }],
-            model="meta-llama/llama-4-scout-17b-16e-instruct",
+            model="qwen/qwen3.6-27b",
         )
-        return chat.choices[0].message.content.strip()
+        text = chat.choices[0].message.content
+        text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
+        return text
 
     def get_from_base64(
         self, 
