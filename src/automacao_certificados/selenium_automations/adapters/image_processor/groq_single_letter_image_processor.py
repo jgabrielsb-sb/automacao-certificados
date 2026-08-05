@@ -2,6 +2,7 @@ from automacao_certificados.selenium_automations.core.interfaces import *
 from automacao_certificados.selenium_automations.core.exceptions import *
 from automacao_certificados.selenium_automations.core.models import *
 from groq import Groq, AuthenticationError, NotFoundError
+import re
 
 SERVICE_NAME = "Groq"
 
@@ -9,7 +10,7 @@ class GroqSingleLetterImageProcessor(ImageProcessorPort):
     def __init__(
         self,
         client: Groq,
-        model: str = "meta-llama/llama-4-scout-17b-16e-instruct",
+        model: str = "qwen/qwen3.6-27b",
     ):
         if not isinstance(model, str):
             raise ValueError("model must be a string")
@@ -49,7 +50,9 @@ class GroqSingleLetterImageProcessor(ImageProcessorPort):
                 model=self.model,
             )
 
-            text = chat.choices[0].message.content.strip().upper()
+            text = chat.choices[0].message.content
+            text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
+            text = text.upper()
             return ImageProcessorOutput(text=text)
         except AuthenticationError as e:
             raise AuthenticationException(
