@@ -322,14 +322,17 @@ class ConsultaPage(ConsultaPagePort):
 
 if __name__ == "__main__":
     from automacao_certificados.selenium_automations.infra.webdriver import get_global_webdriver
-    from groq import Groq
+    from openai import OpenAI
     from automacao_certificados.config import settings
-    from automacao_certificados.selenium_automations.adapters.image_processor.groq_image_processor import GroqImageProcessor
+    from automacao_certificados.selenium_automations.adapters.image_processor.openrouter_image_processor import OpenRouterImageProcessor
     driver = get_global_webdriver()
     page = ConsultaPage(
         driver=driver,
-        image_processor=GroqImageProcessor(
-            client=Groq(api_key=settings.groq_api_key),
+        image_processor=OpenRouterImageProcessor(
+            client=OpenAI(
+                base_url="https://openrouter.ai/api/v1",
+                api_key=settings.openrouter_api_key,
+            ),
         )
     )
     page.run(cnpj="10091536000113")

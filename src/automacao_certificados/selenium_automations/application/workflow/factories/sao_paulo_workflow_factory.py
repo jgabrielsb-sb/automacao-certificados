@@ -11,7 +11,7 @@ from automacao_certificados.selenium_automations.infra.api_requester import (
 from automacao_certificados.config import settings
 
 from botasaurus.browser import browser, Driver
-from groq import Groq
+from openai import OpenAI
 
 
 class _SaoPauloWorkflowRunner:
@@ -47,8 +47,11 @@ class SaoPauloWorkflowFactory(WorkflowFactory):
     def get_workflow(self) -> _SaoPauloWorkflowRunner:
         http_client = HttpxClient()
 
-        image_processor = GroqImageProcessor(
-            client=Groq(api_key=settings.groq_api_key),
+        image_processor = OpenRouterImageProcessor(
+            client=OpenAI(
+                base_url="https://openrouter.ai/api/v1",
+                api_key=settings.openrouter_api_key,
+            ),
         )
         certificado_api_persistance = CertificadoApiPersistance(
             api_requester=CertificadoAPIRequester(

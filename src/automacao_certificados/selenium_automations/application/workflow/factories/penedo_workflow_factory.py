@@ -11,15 +11,18 @@ from automacao_certificados.selenium_automations.infra.api_requester import (
 
 from automacao_certificados.config import settings
 
-from groq import Groq
+from openai import OpenAI
 
 class PenedoWorkflowFactory(WorkflowFactory):
     def get_workflow(self) -> Workflow:
         driver = get_global_webdriver()
         http_client = HttpxClient()
 
-        image_processor = GroqImageProcessor(
-            client=Groq(api_key=settings.groq_api_key),
+        image_processor = OpenRouterImageProcessor(
+            client=OpenAI(
+                base_url="https://openrouter.ai/api/v1",
+                api_key=settings.openrouter_api_key,
+            ),
         )
 
         document_downloader = DocumentPenedoDownloader(

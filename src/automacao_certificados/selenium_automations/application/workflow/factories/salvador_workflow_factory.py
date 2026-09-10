@@ -4,7 +4,7 @@ from automacao_certificados.selenium_automations.adapters.selenium.certidao_muni
 from automacao_certificados.selenium_automations.application.workflow.workflow import Workflow
 from automacao_certificados.selenium_automations.infra.webdriver import get_global_webdriver
 from automacao_certificados.selenium_automations.adapters import *
-from automacao_certificados.selenium_automations.adapters.image_processor.groq_single_letter_image_processor import GroqSingleLetterImageProcessor
+from automacao_certificados.selenium_automations.adapters.image_processor.openrouter_single_letter_image_processor import OpenRouterSingleLetterImageProcessor
 from automacao_certificados.selenium_automations.infra.api_requester import (
     CertificadoAPIRequester,
     PPEAPIRequester,
@@ -12,7 +12,7 @@ from automacao_certificados.selenium_automations.infra.api_requester import (
 
 from automacao_certificados.config import settings
 
-from groq import Groq
+from openai import OpenAI
 
 
 class SalvadorWorkflowFactory(WorkflowFactory):
@@ -20,8 +20,11 @@ class SalvadorWorkflowFactory(WorkflowFactory):
         driver = get_global_webdriver()
         http_client = HttpxClient()
 
-        image_processor = GroqSingleLetterImageProcessor(
-            client=Groq(api_key=settings.groq_api_key),
+        image_processor = OpenRouterSingleLetterImageProcessor(
+            client=OpenAI(
+                base_url="https://openrouter.ai/api/v1",
+                api_key=settings.openrouter_api_key,
+            ),
         )
 
         document_downloader = DocumentSalvadorDownloader(

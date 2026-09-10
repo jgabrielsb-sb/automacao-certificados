@@ -1,2 +1,4 @@
 from .groq_image_processor import GroqImageProcessor
 from .groq_single_letter_image_processor import GroqSingleLetterImageProcessor
+from .openrouter_image_processor import OpenRouterImageProcessor
+from .openrouter_single_letter_image_processor import OpenRouterSingleLetterImageProcessor

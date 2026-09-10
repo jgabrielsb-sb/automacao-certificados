@@ -27,6 +27,8 @@ class GroqAPIRequester:
                 ],
             }],
             model="qwen/qwen3.6-27b",
+            reasoning_effort="none",
+            max_completion_tokens=32,
         )
         text = chat.choices[0].message.content
         text = re.sub(r"<think>.*?</think>", "", text, flags=re.DOTALL).strip()
