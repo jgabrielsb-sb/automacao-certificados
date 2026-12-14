@@ -10,7 +10,7 @@ class OpenRouterSingleLetterImageProcessor(ImageProcessorPort):
     def __init__(
         self,
         client: OpenAI,
-        model: str = "inclusionai/ling-3.0-flash-vl:free",
+        model: str = "inclusionai/ling-3.0-flash-vl",
     ):
         if not isinstance(model, str):
             raise ValueError("model must be a string")

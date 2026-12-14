@@ -11,7 +11,7 @@ class OpenRouterImageProcessor(ImageProcessorPort):
     def __init__(
         self,
         client: OpenAI,
-        model: str = "inclusionai/ling-3.0-flash-vl:free",
+        model: str = "inclusionai/ling-3.0-flash-vl",
     ):
         """
         The OpenRouter image processor is an implementation of the image processor port
